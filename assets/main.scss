@@ -278,7 +278,7 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .device-index li { padding: 0; }
 .device-index li:hover { background: none; }
 .device-index a {
-  display: grid; grid-template-columns: 26px 84px minmax(0, 1fr) auto;
+  display: grid; grid-template-columns: 26px 84px minmax(0, 1fr) 24px;
   align-items: center; column-gap: 12px; row-gap: 2px;
   padding: 14px 0; border-radius: 8px;
   color: var(--text); text-decoration: none; text-align: left;
@@ -288,9 +288,14 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .device-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .device-name { font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .device-note { min-width: 0; color: var(--muted); font-size: calc(14px * var(--scale)); line-height: 1.6; }
-.device-arrow { color: var(--accent); font-size: 24px; line-height: 1; transition: transform .18s ease; }
+.device-arrow {
+  width: 20px; height: 20px; justify-self: center;
+  display: grid; place-items: center;
+  color: var(--accent); line-height: 0; transition: transform .18s ease;
+}
+.device-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) {
-  .device-index a { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .device-index a { grid-template-columns: 26px minmax(0, 1fr) 24px; }
   .device-note { grid-column: 2 / 4; }
   .device-arrow { grid-column: 3; grid-row: 1; }
 }

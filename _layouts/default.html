@@ -2,6 +2,20 @@
 <html lang="{{ page.lang | default: site.lang | default: 'ja' }}">
 {% include head.html %}
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <!-- 風車アスタリスク: 中心(12,12)から伸びる細い羽根6枚。先端は少し広く、右へ傾く -->
+    <symbol id="i-ast" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <path d="M11.4 12 10.8 3.4Q12.8 1.8 14.8 3.2L12.7 12Z"/>
+        <path d="M11.4 12 10.8 3.4Q12.8 1.8 14.8 3.2L12.7 12Z" transform="rotate(60 12 12)"/>
+        <path d="M11.4 12 10.8 3.4Q12.8 1.8 14.8 3.2L12.7 12Z" transform="rotate(120 12 12)"/>
+        <path d="M11.4 12 10.8 3.4Q12.8 1.8 14.8 3.2L12.7 12Z" transform="rotate(180 12 12)"/>
+        <path d="M11.4 12 10.8 3.4Q12.8 1.8 14.8 3.2L12.7 12Z" transform="rotate(240 12 12)"/>
+        <path d="M11.4 12 10.8 3.4Q12.8 1.8 14.8 3.2L12.7 12Z" transform="rotate(300 12 12)"/>
+        <circle cx="12" cy="12" r="1.5"/>
+      </g>
+    </symbol>
+  </defs></svg>
   <a class="skip-link" href="#main">本文へ移動</a>
   {% include header.html %}
   <main class="site-main" id="main" tabindex="-1">

@@ -169,11 +169,12 @@
 
     /* Table of contents from the top-level headings. */
     var tocHeadings = all(".prose > h2").filter(function (h) { return h.id; });
-    if (tocHeadings.length >= 3) {
+    var isDistributionPage = /^\/(nothing|xiaomi|sony|lenovo|hiby|other)\//.test(location.pathname);
+    if (tocHeadings.length >= (isDistributionPage ? 1 : 3)) {
       var toc = document.createElement("nav");
       toc.className = "toc";
       toc.setAttribute("aria-label", "ページ内目次");
-      var isDistribution = /^\/(nothing|xiaomi|sony|lenovo|hiby|other)\//.test(location.pathname);
+      var isDistribution = isDistributionPage;
       var label = document.createElement("p");
       label.className = "eyebrow";
       label.textContent = isDistribution ? "DOWNLOADS / INDEX" : "INDEX";
@@ -213,6 +214,18 @@
       if (index > 0) img.setAttribute("loading", "lazy");
     });
 
+    /* About: keep the two profile links visibly separate. */
+    if (location.pathname === "/about/") {
+      all(".prose p").forEach(function (paragraph) {
+        var links = paragraph.querySelectorAll("a");
+        if (links.length === 2 &&
+            links[0].textContent.trim() === "GitHub Profile" &&
+            links[1].textContent.trim() === "Neocitiesで作った物") {
+          paragraph.classList.add("about-links");
+        }
+      });
+    }
+
     /* External links: note for screen readers, safe new tabs. */
     all(".prose a[href]").forEach(function (link) {
       var href = link.getAttribute("href") || "";
@@ -250,7 +263,11 @@
       button.textContent = "コピー";
       button.setAttribute("aria-label", "クーポンコード reindex をコピー");
       button.addEventListener("click", function () {
-        function done() { showToast("クーポンコードをコピーしました"); }
+        function done() {
+          showToast("クーポンコードをコピーしました");
+          button.textContent = "コピー済み";
+          window.setTimeout(function () { button.textContent = "コピー"; }, 2400);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText("reindex").then(done, function () {
             showToast("コピーできませんでした");
@@ -259,19 +276,36 @@
           showToast("コピーできませんでした");
         }
       });
-      strong.after(button);
+      var group = document.createElement("span");
+      group.className = "coupon-copy";
+      strong.replaceWith(group);
+      group.appendChild(strong);
+      group.appendChild(button);
     });
   }
 
   /* YouTube: thumbnail first, youtube-nocookie after a click. */
-  all('.video-container iframe[src*="youtube.com/embed/"]').forEach(function (frame) {
+  var videoTitles = {
+    "Tx69uwuJHsQ": "トゲナシトゲアリ「爆ぜて咲く」- アニメ「ガールズバンドクライ」(4K/60FPS)",
+    "C_3g5v042oE": "ドーナドーナ いっしょにわるいことをしよう OP (4K/60FPS)",
+    "B-xXdkdKBMQ": "novamicus『ONE.』オープニングムービー(4K/60FPS)"
+  };
+  all('.video-container iframe[src*="youtube.com/embed/"]').forEach(function (frame, index) {
     var match = (frame.getAttribute("src") || "").match(/youtube\.com\/embed\/([\w-]+)/);
     if (!match) return;
     var id = match[1];
+    var title = videoTitles[id] || ("YouTube動画 " + (index + 1));
+    var container = frame.closest(".video-container");
+    if (container && videoTitles[id]) {
+      var heading = document.createElement("h2");
+      heading.className = "video-title";
+      heading.textContent = title;
+      container.before(heading);
+    }
     var button = document.createElement("button");
     button.type = "button";
     button.className = "video-facade";
-    button.setAttribute("aria-label", "YouTube動画を再生");
+    button.setAttribute("aria-label", "動画を再生: " + title + " (押すとYouTubeから読み込みます)");
     var img = document.createElement("img");
     img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
     img.alt = "";
@@ -286,7 +320,7 @@
     button.addEventListener("click", function () {
       var iframe = document.createElement("iframe");
       iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-      iframe.title = "YouTube動画";
+      iframe.title = title + " (YouTube)";
       iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
       button.replaceWith(iframe);
@@ -299,13 +333,31 @@
   var toTop = document.querySelector("[data-to-top]");
   if (toTop) {
     var ticking = false;
+    function syncToTopSize() {
+      var scale = window.innerWidth <= 760
+        ? Math.min(1.12, Math.max(1, window.innerWidth / 390)) : 1;
+      root.style.setProperty("--to-top-scale", String(scale));
+    }
     function updateToTop() {
-      toTop.hidden = window.scrollY < 600;
+      var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var threshold = Math.min(480, maxScroll * 0.6);
+      toTop.hidden = window.scrollY < threshold;
+      var footer = document.querySelector(".site-footer");
+      if (footer && !toTop.hidden) {
+        var footerTop = footer.getBoundingClientRect().top;
+        var overlap = window.innerHeight - footerTop;
+        toTop.style.bottom = overlap > 0
+          ? Math.round(overlap + 16) + "px" : "";
+      } else {
+        toTop.style.bottom = "";
+      }
       ticking = false;
     }
     window.addEventListener("scroll", function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(updateToTop); }
     }, { passive: true });
+    window.addEventListener("resize", function () { syncToTopSize(); updateToTop(); });
+    syncToTopSize();
     updateToTop();
     toTop.addEventListener("click", function () {
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

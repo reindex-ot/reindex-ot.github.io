@@ -129,17 +129,13 @@
       root.style.removeProperty("--axis-width");
       return;
     }
-    var first = nav.querySelector(".nav-link");
-    var controls = nav.querySelector(".controls-desktop");
-    if (!first || !controls) return;
+    var links = nav.querySelectorAll(".nav-link");
+    if (!links.length) return;
     var range = document.createRange();
-    range.selectNodeContents(first);
+    range.selectNodeContents(links[0]);
     var left = range.getBoundingClientRect().left;
-    var icons = controls.querySelectorAll(".icon-button > *");
-    var lastIcon = icons[icons.length - 1];
-    var right = lastIcon
-      ? lastIcon.getBoundingClientRect().right
-      : controls.getBoundingClientRect().right;
+    range.selectNodeContents(links[links.length - 1]);
+    var right = range.getBoundingClientRect().right;
     if (right > left) root.style.setProperty("--axis-width", Math.round(right - left) + "px");
   }
   window.addEventListener("resize", syncAxis);
@@ -357,6 +353,24 @@
     frame.replaceWith(button);
   });
 
+  /* Banner: hide the container once it is closed, so no blank space remains. */
+  var banner = document.getElementById("my-banner");
+  if (banner) {
+    var syncBanner = function () {
+      var visible = Array.prototype.some.call(banner.children, function (child) {
+        return window.getComputedStyle(child).display !== "none" &&
+          window.getComputedStyle(child).visibility !== "hidden";
+      });
+      var display = visible ? "" : "none";
+      if (banner.style.display !== display) banner.style.display = display;
+    };
+    new MutationObserver(syncBanner).observe(banner, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ["style", "class", "hidden"]
+    });
+    syncBanner();
+  }
+
   /* Back to top */
   var toTop = document.querySelector("[data-to-top]");
   if (toTop) {
@@ -368,8 +382,8 @@
     }
     function updateToTop() {
       var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      var threshold = Math.min(480, maxScroll * 0.6);
-      toTop.hidden = window.scrollY < threshold;
+      var threshold = Math.min(480, Math.max(240, maxScroll * 0.6));
+      toTop.hidden = maxScroll <= 240 || window.scrollY < threshold;
       var footer = document.querySelector(".site-footer");
       if (footer && !toTop.hidden) {
         var footerTop = footer.getBoundingClientRect().top;

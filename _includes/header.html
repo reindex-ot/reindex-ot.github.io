@@ -3,7 +3,7 @@
     <div class="header-row">
       <a class="site-logo" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include logo.html %}</a>
       <div class="header-actions">
-        {% include controls.html place="mobile" %}
+        {% include controls.html place="header" %}
         <button type="button" class="icon-button menu-button" data-menu-button aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
           <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
@@ -22,7 +22,6 @@
           {% endif %}
         {% endfor %}
       </ul>
-      {% include controls.html place="desktop" %}
     </nav>
     <div class="color-menu" id="color-menu" hidden>
       <p class="eyebrow" id="color-menu-label">COLOR</p>

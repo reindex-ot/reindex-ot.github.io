@@ -123,24 +123,37 @@
     });
   }
 
-  /* Desktop: body width follows the navigation span, end to end. */
-  function syncAxis() {
-    if (window.innerWidth < 861 || !nav) {
-      root.style.removeProperty("--axis-width");
-      return;
+  /* Devices menu (desktop) */
+  var devicesButton = document.querySelector("[data-devices-button]");
+  var devicesMenu = document.getElementById("devices-menu");
+  if (devicesButton && devicesMenu) {
+    var devicesItem = devicesButton.parentElement;
+    function setDevices(open) {
+      devicesMenu.hidden = !open;
+      devicesButton.setAttribute("aria-expanded", String(open));
     }
-    var links = nav.querySelectorAll(".nav-link");
-    if (!links.length) return;
-    var range = document.createRange();
-    range.selectNodeContents(links[0]);
-    var left = range.getBoundingClientRect().left;
-    range.selectNodeContents(links[links.length - 1]);
-    var right = range.getBoundingClientRect().right;
-    if (right > left) root.style.setProperty("--axis-width", Math.round(right - left) + "px");
+    devicesButton.addEventListener("click", function () {
+      setDevices(devicesMenu.hidden);
+    });
+    devicesItem.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse" && window.innerWidth >= 861) setDevices(true);
+    });
+    devicesItem.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "mouse") setDevices(false);
+    });
+    devicesItem.addEventListener("focusout", function (event) {
+      if (!devicesItem.contains(event.relatedTarget)) setDevices(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (!devicesItem.contains(event.target)) setDevices(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !devicesMenu.hidden) {
+        setDevices(false);
+        devicesButton.focus();
+      }
+    });
   }
-  window.addEventListener("resize", syncAxis);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncAxis);
-  syncAxis();
 
   /* Heading levels: keep the order, remove the jumps. */
   var prose = document.querySelector(".prose");

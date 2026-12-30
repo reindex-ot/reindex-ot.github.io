@@ -119,11 +119,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin-inline: .03em; vertical-align: .1em;
   transform-origin: 50% 50%;
   color: var(--accent);
-  animation: ast-wind 8.5s linear infinite;
+  animation: ast-wind 6.5s linear infinite;
 }
 .ast-svg { display: block; width: 100%; height: 100%; transform-origin: 50% 50%; }
 .site-logo:hover .ast-svg, .site-logo:focus-visible .ast-svg {
-  animation: ast-gust 1.7s cubic-bezier(.16, .84, .3, 1) 1 forwards;
+  animation: ast-gust 1.3s cubic-bezier(.16, .84, .3, 1) 1 forwards;
 }
 html[data-page-hidden="true"] .ast, html[data-page-hidden="true"] .ast-svg { animation-play-state: paused; }
 .header-actions { display: flex; align-items: center; }

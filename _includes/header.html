@@ -9,17 +9,34 @@
         </button>
       </div>
     </div>
-    {% assign default_paths = site.pages | map: "path" %}
-    {% assign page_paths = site.header_pages | default: default_paths %}
+    {% assign device_paths = "nothing.md,xiaomi.md,sony.md,lenovo.md,hiby.md,other.md" | split: "," %}
+    {% assign other_paths = "frp.md,video.md,donate.md,link.md,about.md" | split: "," %}
+    {% assign is_device_page = false %}
+    {% for path in device_paths %}
+      {% assign device_page = site.pages | where: "path", path | first %}
+      {% if page.url == device_page.url %}{% assign is_device_page = true %}{% endif %}
+    {% endfor %}
     <nav class="site-nav" id="site-nav" aria-label="サイト内">
       <ul class="nav-list">
-        <li class="nav-group" aria-hidden="true">配布</li>
-        {% for path in page_paths %}
+        <li><a class="nav-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+        <li class="nav-devices">
+          <button type="button" class="nav-link nav-devices-button{% if is_device_page %} is-current{% endif %}" data-devices-button aria-haspopup="true" aria-expanded="false" aria-controls="devices-menu" aria-label="Devices{% if is_device_page %}、現在のページを含む{% endif %}">Devices<svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="devices-menu" id="devices-menu" hidden>
+            {% for path in device_paths %}
+              {% assign my_page = site.pages | where: "path", path | first %}
+              <li><a class="nav-link" href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li class="nav-group" aria-hidden="true">Devices</li>
+        {% for path in device_paths %}
           {% assign my_page = site.pages | where: "path", path | first %}
-          {% if my_page.title %}
-            {% if path == "frp.md" %}<li class="nav-group" aria-hidden="true">その他</li>{% endif %}
-            <li><a class="nav-link" href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a></li>
-          {% endif %}
+          <li class="nav-device-mobile"><a class="nav-link" href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a></li>
+        {% endfor %}
+        <li class="nav-group" aria-hidden="true">その他</li>
+        {% for path in other_paths %}
+          {% assign my_page = site.pages | where: "path", path | first %}
+          <li><a class="nav-link" href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a></li>
         {% endfor %}
       </ul>
     </nav>

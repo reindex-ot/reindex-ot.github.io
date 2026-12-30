@@ -361,8 +361,8 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .to-top {
   position: fixed; right: max(16px, env(safe-area-inset-right));
   bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
-  width: calc(44px * var(--to-top-scale)); height: calc(68px * var(--to-top-scale));
-  min-width: 44px; min-height: 68px; padding: 8px 0 6px;
+  width: calc(56px * var(--to-top-scale)); height: calc(72px * var(--to-top-scale));
+  min-width: 56px; min-height: 72px; padding: 8px 0 6px;
   display: flex; flex-direction: column; gap: 1px; align-items: center; justify-content: center;
   background: var(--surface); color: var(--accent);
   border: 1px solid var(--line); border-radius: 8px;

@@ -60,6 +60,33 @@
     root.setAttribute("data-page-hidden", String(document.hidden));
   });
 
+  /* Windmill gust: rotate an outer group so the base turn never snaps back. */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  all(".site-logo").forEach(function (logo) {
+    var gust = logo.querySelector(".windmill-gust");
+    var gustAnimation = null;
+    function startGust() {
+      if (!gust || reduceMotion.matches || document.hidden || gustAnimation) return;
+      gustAnimation = gust.animate([
+        { transform: "rotate(0deg)" },
+        { transform: "rotate(360deg)" }
+      ], {
+        duration: 1700,
+        easing: "cubic-bezier(.22, .61, .36, 1)",
+        iterations: 1
+      });
+      gustAnimation.addEventListener("finish", function () { gustAnimation = null; });
+      gustAnimation.addEventListener("cancel", function () { gustAnimation = null; });
+    }
+    logo.addEventListener("mouseenter", startGust);
+    logo.addEventListener("focus", startGust);
+    document.addEventListener("visibilitychange", function () {
+      if (!gustAnimation) return;
+      if (document.hidden) gustAnimation.pause();
+      else gustAnimation.play();
+    });
+  });
+
   /* Color menu */
   var colorMenu = document.getElementById("color-menu");
   var colorReturnFocus = null;

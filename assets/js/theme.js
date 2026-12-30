@@ -218,6 +218,8 @@
       if (/frp\.png|kyash_qr\.png/.test(img.getAttribute("src") || "")) {
         img.classList.add("qr-image");
         img.removeAttribute("width");
+        img.alt = /frp\.png/.test(img.getAttribute("src") || "")
+          ? "FRP BypassのQRコード" : "KyashのQRコード";
       }
       img.setAttribute("decoding", "async");
       if (index > 0) img.setAttribute("loading", "lazy");
@@ -299,13 +301,27 @@
     "C_3g5v042oE": "ドーナドーナ いっしょにわるいことをしよう OP (4K/60FPS)",
     "B-xXdkdKBMQ": "novamicus『ONE.』オープニングムービー(4K/60FPS)"
   };
-  all('.video-container iframe[src*="youtube.com/embed/"]').forEach(function (frame, index) {
+  all('iframe[src*="youtube.com/embed/"]').forEach(function (frame, index) {
     var match = (frame.getAttribute("src") || "").match(/youtube\.com\/embed\/([\w-]+)/);
     if (!match) return;
     var id = match[1];
-    var title = videoTitles[id] || ("YouTube動画 " + (index + 1));
+    var preceding = frame.closest(".prose") &&
+      Array.prototype.slice.call(frame.closest(".prose").querySelectorAll("h2, h3"))
+        .filter(function (h) { return h.compareDocumentPosition(frame) & Node.DOCUMENT_POSITION_FOLLOWING; })
+        .pop();
+    var title = videoTitles[id] ||
+      (preceding ? preceding.textContent.trim().replace(/^■\s*/, "") : "YouTube動画 " + (index + 1));
     var container = frame.closest(".video-container");
-    if (container && videoTitles[id] && !(container.previousElementSibling && container.previousElementSibling.classList.contains("video-title"))) {
+    if (!container) {
+      container = document.createElement("div");
+      container.className = "video-container";
+      frame.before(container);
+      container.appendChild(frame);
+    }
+    var existingTitle = all(".video-title").some(function (heading) {
+      return heading.textContent.trim() === title;
+    });
+    if (container && videoTitles[id] && !existingTitle) {
       var heading = document.createElement("h2");
       heading.className = "video-title";
       heading.textContent = title;

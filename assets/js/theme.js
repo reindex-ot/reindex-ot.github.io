@@ -56,6 +56,9 @@
     });
   });
   syncTheme(); syncAccent(); syncSize();
+  document.addEventListener("visibilitychange", function () {
+    root.setAttribute("data-page-hidden", String(document.hidden));
+  });
 
   /* Color menu */
   var colorMenu = document.getElementById("color-menu");

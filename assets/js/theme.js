@@ -228,11 +228,20 @@
       }
     });
 
-    /* Warnings: give ⚠ notes a tinted box so they do not sink into the text. */
+    /* Warnings: give ⚠ notes a tinted box so they do not sink into the text.
+       The note right after a warning (its translation or continuation)
+       joins the same box; anything else stays outside. */
     all(".prose p, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6").forEach(function (el) {
       if (el.textContent.trim().indexOf("⚠") === 0) {
         el.classList.remove("heading-note");
         el.classList.add("note-warning");
+        var next = el.nextElementSibling;
+        if (next && next.textContent.trim().indexOf("⚠") !== 0 &&
+            (next.classList.contains("heading-note") ||
+             (el.tagName === "P" && next.tagName === "P"))) {
+          next.classList.remove("heading-note");
+          next.classList.add("note-warning");
+        }
       }
     });
 

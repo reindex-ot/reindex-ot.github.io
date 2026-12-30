@@ -100,22 +100,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex; align-items: center; min-height: 44px;
 }
 .site-logo:hover { text-decoration: none; }
-.logo-text { display: inline-flex; align-items: center; }
-.windmill { width: .72em; height: .72em; margin: 0 .04em; color: var(--accent); overflow: visible; flex: none; }
-.windmill path { fill: currentColor; }
-.windmill circle { fill: var(--bg); stroke: currentColor; stroke-width: 1.4; }
-.windmill-gust, .windmill-rotor {
-  transform-box: view-box;
-  transform-origin: center;
-  will-change: transform;
-}
-.windmill-rotor { animation: windmill-turn 8.5s cubic-bezier(.65, 0, .35, 1) infinite; }
-html[data-page-hidden="true"] .windmill-rotor { animation-play-state: paused; }
-@keyframes windmill-turn {
+/* ロゴのアスタリスク: 6枚羽根の風車(SVG)。
+   等速ではなく、風に押されて速くなり、緩んで、短く止まりかけて、また回る */
+@keyframes ast-wind {
   0% { transform: rotate(0deg); }
-  50% { transform: rotate(180deg); }
+  25% { transform: rotate(82deg); }
+  45% { transform: rotate(168deg); }
+  60% { transform: rotate(205deg); }
+  80% { transform: rotate(292deg); }
   100% { transform: rotate(360deg); }
 }
+@keyframes ast-gust {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.ast {
+  display: inline-block; width: .7em; height: .7em;
+  margin-inline: .03em; vertical-align: .1em;
+  transform-origin: 50% 50%;
+  color: var(--accent);
+  animation: ast-wind 8.5s linear infinite;
+}
+.ast-svg { display: block; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.site-logo:hover .ast-svg, .site-logo:focus-visible .ast-svg {
+  animation: ast-gust 1.7s cubic-bezier(.16, .84, .3, 1) 1 forwards;
+}
+html[data-page-hidden="true"] .ast, html[data-page-hidden="true"] .ast-svg { animation-play-state: paused; }
 .header-actions { display: flex; align-items: center; }
 .controls { display: flex; align-items: center; }
 .controls-desktop { display: none; }
@@ -245,23 +255,26 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
   display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
 }
 .video-play svg { width: 24px; height: 24px; fill: currentColor; margin-left: 4px; }
+/* Coupon code sits in the sentence: no box, just mono text and a small copy link. */
 .coupon-copy {
-  display: inline-flex; align-items: stretch; vertical-align: baseline;
-  margin: 0 .18em; border: 1px solid var(--line); border-radius: 6px;
-  background: var(--surface); overflow: hidden;
-  font-size: .9em; line-height: 1.45;
+  display: inline; margin: 0 .12em; white-space: nowrap;
+  font-size: 1em; line-height: inherit;
 }
 .coupon-copy strong {
-  display: inline-flex; align-items: center; padding: .14em .45em;
-  font-family: var(--font-mono); font-size: .96em; letter-spacing: .01em;
+  font-family: var(--font-mono); font-size: .96em; font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px; text-underline-offset: .22em;
 }
 .copy-button {
-  position: relative; min-height: 0; padding: .14em .5em; border-radius: 0;
-  background: var(--accent-soft); color: var(--accent);
-  font-size: .92em; font-weight: 700; line-height: inherit; white-space: nowrap;
+  position: relative; min-height: 0; margin-left: .45em; padding: 0;
+  border-radius: 0; background: none; color: var(--accent);
+  font-size: .88em; font-weight: 500; line-height: inherit; white-space: nowrap;
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
 }
-.copy-button::after { content: ""; position: absolute; inset: -9px 0; }
-.copy-button:hover { background: var(--surface-hover); }
+.copy-button::after { content: ""; position: absolute; inset: -12px -6px; }
+.copy-button:hover { background: none; text-decoration-thickness: 2px; }
 
 .about-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .about-links a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -374,12 +387,13 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .windmill-rotor, .site-logo:hover .windmill-rotor, .site-logo:focus-visible .windmill-rotor { animation: none; }
+  .ast { animation: none !important; transform: none !important; }
+  .ast-svg { animation: none !important; }
   .size-a, .menu-lines span, .device-arrow { transition: none; }
 }
 @media (forced-colors: active) {
   .color-dot, .color-swatch { forced-color-adjust: none; }
   .icon-button, .to-top, .color-menu, .video-play { border: 1px solid CanvasText; }
-  .windmill { color: Highlight; }
+  .ast { color: Highlight; }
   :focus-visible { box-shadow: inset 0 -3px 0 Highlight; }
 }

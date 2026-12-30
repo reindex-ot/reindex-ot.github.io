@@ -1,24 +1,42 @@
-<header id="nav-header" class="border-dark border-left-0 border-right-0">
-  <div id="nav-container" class="container position-relative d-flex justify-content-between align-items-center">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-row">
+      <a class="site-logo" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include logo.html %}</a>
+      <div class="header-actions">
+        {% include controls.html place="mobile" %}
+        <button type="button" class="icon-button menu-button" data-menu-button aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
     {% assign default_paths = site.pages | map: "path" %}
     {% assign page_paths = site.header_pages | default: default_paths %}
-    <a class="h4 m-0 text-dark" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
-
-    {% if page_paths %}
-      <nav id="nav-menu-container" class="text-right navbar-light">
-        <input type="checkbox" id="nav-trigger" class="d-none"/>
-        <label for="nav-trigger" aria-label="button" class="m-2 d-inline-block d-md-none navbar-toggler-icon">
-        </label>
-
-        <div id="nav-menu" class="d-none d-md-block">
-          {% for path in page_paths %}
-            {% assign my_page = site.pages | where: "path", path | first %}
-            {% if my_page.title %}
-              <a class="text-dark ml-3 ml-md-0 p-2 d-block d-md-inline-block" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
-            {% endif %}
-          {% endfor %}
-        </div>
-      </nav>
-    {% endif %}
+    <nav class="site-nav" id="site-nav" aria-label="サイト内">
+      <ul class="nav-list">
+        <li class="nav-group" aria-hidden="true">配布</li>
+        {% for path in page_paths %}
+          {% assign my_page = site.pages | where: "path", path | first %}
+          {% if my_page.title %}
+            {% if path == "frp.md" %}<li class="nav-group" aria-hidden="true">その他</li>{% endif %}
+            <li><a class="nav-link" href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% include controls.html place="desktop" %}
+    </nav>
+    <div class="color-menu" id="color-menu" hidden>
+      <p class="eyebrow" id="color-menu-label">COLOR</p>
+      <ul class="color-list" aria-labelledby="color-menu-label">
+        {% assign colors = "Purple:purple,Teal:teal,Blue:blue,Bordeaux:bordeaux,Olive:olive,Indigo:indigo,Green:green,Amber:amber,Plum:plum,Slate:slate" | split: "," %}
+        {% for color in colors %}
+          {% assign parts = color | split: ":" %}
+          <li><button type="button" class="color-option" data-accent-option="{{ parts[1] }}" aria-pressed="false">
+            <span class="color-swatch swatch-{{ parts[1] }}" aria-hidden="true"></span>
+            <span>{{ parts[0] }}</span>
+            <span class="color-check" aria-hidden="true">✓</span>
+          </button></li>
+        {% endfor %}
+      </ul>
+    </div>
   </div>
 </header>

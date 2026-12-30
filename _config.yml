@@ -1,7 +1,10 @@
 title: Re*Index.Lab
 author: Re*Index.(ot_inc)
-description: Powered by GitHub Pages & Jekyll
-  
+description: AndroidのFastboot ROMやboot.img、その他諸々を公開しています。
+lang: ja
+url: "https://reindex-ot.github.io"
+image: /img/vivlos.webp
+
 plugins:
   - jekyll-seo-tag
   - jekyll-paginate
@@ -29,10 +32,10 @@ footer_icons:
   url: https://github.com/reindex-ot
   icon: icon-github.svg
 
-
 markdown: kramdown
 
 exclude:
   - Gemfile
   - Gemfile.lock
   - minima-reboot.gemspec
+  - posts_template

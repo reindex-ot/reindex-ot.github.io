@@ -6,8 +6,6 @@ layout: home
 ---
 <img src="./img/vivlos.webp" alt="ヴィブロス" fetchpriority ="high" width="100%">
 
-<p class="eyebrow">DISTRIBUTION</p>
-
 ## Welcome!
 AndroidのFastboot ROMやboot.img、その他諸々を公開しています。<br>
 Fastboot ROMにはADBとFastbootのバイナリが含まれていません。

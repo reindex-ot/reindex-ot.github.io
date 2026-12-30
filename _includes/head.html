@@ -27,12 +27,14 @@
         accent = localStorage.getItem("reindex-accent");
         size = localStorage.getItem("reindex-size");
       } catch (e) {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
+      if (theme !== "light" && theme !== "dark" && theme !== "auto") theme = "auto";
+      var resolved = theme === "auto"
+        ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : theme;
       var accents = ["purple", "teal", "blue", "bordeaux", "olive", "indigo", "green", "amber", "plum", "slate"];
       if (accents.indexOf(accent) === -1) accent = "teal";
-      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-theme", resolved);
+      root.setAttribute("data-theme-mode", theme);
       root.setAttribute("data-accent", accent);
       root.setAttribute("data-size", size === "large" ? "large" : "standard");
     })();

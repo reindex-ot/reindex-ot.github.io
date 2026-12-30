@@ -13,13 +13,32 @@
   function all(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
 
   /* Theme, accent color, text size */
+  var themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+  function themeMode() {
+    var mode = root.getAttribute("data-theme-mode");
+    return (mode === "light" || mode === "dark") ? mode : "auto";
+  }
+  function applyThemeMode(mode) {
+    root.setAttribute("data-theme-mode", mode);
+    root.setAttribute("data-theme", mode === "auto" ? (themeMedia.matches ? "dark" : "light") : mode);
+  }
   function syncTheme() {
-    var dark = root.getAttribute("data-theme") === "dark";
+    var mode = themeMode();
+    var labels = {
+      auto: "表示: オート（端末の設定に従う）。ライト表示に切り替える",
+      light: "表示: ライト。ダーク表示に切り替える",
+      dark: "表示: ダーク。オート表示に切り替える"
+    };
     all("[data-theme-button]").forEach(function (button) {
-      button.setAttribute("aria-pressed", String(dark));
-      button.setAttribute("aria-label", dark ? "ライト表示に切り替える" : "ダーク表示に切り替える");
+      button.removeAttribute("aria-pressed");
+      button.setAttribute("aria-label", labels[mode]);
     });
   }
+  function onSystemThemeChange() {
+    if (themeMode() === "auto") { applyThemeMode("auto"); syncTheme(); }
+  }
+  if (themeMedia.addEventListener) themeMedia.addEventListener("change", onSystemThemeChange);
+  else if (themeMedia.addListener) themeMedia.addListener(onSystemThemeChange);
   function syncAccent() {
     var accent = root.getAttribute("data-accent") || "teal";
     all("[data-color-button]").forEach(function (button) {
@@ -40,8 +59,9 @@
   }
   all("[data-theme-button]").forEach(function (button) {
     button.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
+      var order = ["auto", "light", "dark"];
+      var next = order[(order.indexOf(themeMode()) + 1) % order.length];
+      applyThemeMode(next);
       store("reindex-theme", next);
       syncTheme();
     });

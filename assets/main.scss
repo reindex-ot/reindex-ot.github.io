@@ -252,19 +252,21 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 }
 .video-play svg { width: 24px; height: 24px; fill: currentColor; margin-left: 4px; }
 .coupon-copy {
-  display: inline-flex; align-items: stretch; vertical-align: middle;
-  margin: 0 .28em; border: 1px solid var(--line); border-radius: 8px;
-  background: var(--surface); overflow: hidden; line-height: 1.35;
+  display: inline-flex; align-items: stretch; vertical-align: baseline;
+  margin: 0 .18em; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); overflow: hidden;
+  font-size: .9em; line-height: 1.45;
 }
 .coupon-copy strong {
-  display: inline-flex; align-items: center; padding: .28em .55em;
-  font-family: var(--font-mono); font-size: .94em; letter-spacing: .02em;
+  display: inline-flex; align-items: center; padding: .14em .45em;
+  font-family: var(--font-mono); font-size: .96em; letter-spacing: .01em;
 }
 .copy-button {
-  min-height: 44px; padding: .28em .65em; border-radius: 0;
+  position: relative; min-height: 0; padding: .14em .5em; border-radius: 0;
   background: var(--accent-soft); color: var(--accent);
-  font-size: calc(14px * var(--scale)); font-weight: 700; white-space: nowrap;
+  font-size: .92em; font-weight: 700; line-height: inherit; white-space: nowrap;
 }
+.copy-button::after { content: ""; position: absolute; inset: -9px 0; }
 .copy-button:hover { background: var(--surface-hover); }
 
 .about-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }

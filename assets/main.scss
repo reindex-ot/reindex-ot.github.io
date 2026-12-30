@@ -258,7 +258,7 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
   background: var(--surface); color: var(--accent);
   display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
 }
-.video-play svg { width: 24px; height: 24px; fill: currentColor; margin-left: 4px; }
+.video-play svg { width: 24px; height: 24px; fill: currentColor; margin-left: 1px; }
 /* Coupon code sits in the sentence: no box, just mono text and a small copy link. */
 .coupon-copy {
   display: inline; margin: 0 .12em; white-space: nowrap;

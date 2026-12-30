@@ -135,9 +135,11 @@ html[data-page-hidden="true"] .ast, html[data-page-hidden="true"] .ast-svg { ani
 }
 .icon-button:hover { background: var(--surface-hover); }
 .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.icon-sun { display: none; }
-html[data-theme="dark"] .icon-sun { display: block; }
-html[data-theme="dark"] .icon-moon { display: none; }
+.icon-sun, .icon-moon { display: none; }
+html[data-theme-mode="light"] .icon-sun { display: block; }
+html[data-theme-mode="light"] .icon-auto { display: none; }
+html[data-theme-mode="dark"] .icon-moon { display: block; }
+html[data-theme-mode="dark"] .icon-auto { display: none; }
 .color-dot {
   width: 18px; height: 18px; border-radius: 50%;
   background: var(--accent); border: 2px solid var(--surface);

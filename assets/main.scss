@@ -226,6 +226,9 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .prose p, .prose li { text-wrap: pretty; }
 .prose a { overflow-wrap: anywhere; }
 .prose p { margin: 0 0 1.1em; }
+/* Eyebrow labels sit directly above their heading: same 8px gap as page headers. */
+.prose .eyebrow { margin: 0 0 8px; }
+.prose .eyebrow + h2, .prose .eyebrow + h3, .prose .eyebrow + h4, .prose .eyebrow + h5, .prose .eyebrow + h6 { margin-top: 0; }
 .prose h2 { font-size: calc(20px * var(--scale)); line-height: 1.45; margin: 2em 0 .7em; font-weight: 700; }
 .prose h3 { font-size: calc(17px * var(--scale)); line-height: 1.5; margin: 1.8em 0 .6em; font-weight: 700; }
 .prose h4, .prose h5, .prose h6 { font-size: calc(16px * var(--scale)); line-height: 1.6; margin: 1.6em 0 .5em; font-weight: 700; }

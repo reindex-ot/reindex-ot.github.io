@@ -296,7 +296,7 @@
     var id = match[1];
     var title = videoTitles[id] || ("YouTube動画 " + (index + 1));
     var container = frame.closest(".video-container");
-    if (container && videoTitles[id]) {
+    if (container && videoTitles[id] && !(container.previousElementSibling && container.previousElementSibling.classList.contains("video-title"))) {
       var heading = document.createElement("h2");
       heading.className = "video-title";
       heading.textContent = title;

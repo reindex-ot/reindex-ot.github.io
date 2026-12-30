@@ -228,6 +228,14 @@
       }
     });
 
+    /* Warnings: give ⚠ notes a tinted box so they do not sink into the text. */
+    all(".prose p, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6").forEach(function (el) {
+      if (el.textContent.trim().indexOf("⚠") === 0) {
+        el.classList.remove("heading-note");
+        el.classList.add("note-warning");
+      }
+    });
+
     /* Table of contents from the top-level headings. */
     var tocHeadings = all(".prose > h2").filter(function (h) {
       return h.id && !h.classList.contains("video-title");
@@ -446,9 +454,17 @@
       var threshold = Math.min(480, Math.max(240, maxScroll * 0.6));
       toTop.hidden = maxScroll <= 240 || window.scrollY < threshold;
       var footer = document.querySelector(".site-footer");
-      if (footer && !toTop.hidden) {
-        var footerTop = footer.getBoundingClientRect().top;
-        var overlap = window.innerHeight - footerTop;
+      if (!toTop.hidden) {
+        var overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
+        var bannerEl = document.getElementById("my-banner");
+        if (bannerEl && bannerEl.style.display !== "none" && bannerEl.children.length) {
+          var bannerRect = bannerEl.getBoundingClientRect();
+          var toTopHeight = toTop.getBoundingClientRect().height;
+          if (bannerRect.bottom > window.innerHeight - toTopHeight - 32 &&
+              bannerRect.top < window.innerHeight) {
+            overlap = Math.max(overlap, window.innerHeight - bannerRect.top);
+          }
+        }
         toTop.style.bottom = overlap > 0
           ? Math.round(overlap + 16) + "px" : "";
       } else {

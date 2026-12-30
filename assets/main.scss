@@ -381,14 +381,15 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
   .header-actions { display: flex; }
   .menu-button { display: none !important; }
   .site-nav, .site-nav.is-open {
-    position: static; display: flex; align-items: center; justify-content: center; gap: 4px;
+    position: static; display: flex; align-items: center; justify-content: flex-start; gap: 4px;
     max-height: none; overflow: visible; padding: 10px 0 4px;
     background: none; border-radius: 0; box-shadow: none;
   }
   .nav-list { display: flex; align-items: center; gap: 2px; }
+  .nav-list > li:first-child .nav-link { padding-left: 0; }
   .nav-group, .nav-device-mobile { display: none !important; }
   .nav-link { padding: 0 7px; font-size: 14px; white-space: nowrap; }
-  .nav-devices { display: block; position: relative; }
+  .nav-devices { display: block !important; position: relative; }
   .nav-devices-button {
     appearance: none; background: none; border: 0; cursor: pointer;
     font-family: inherit; gap: 2px;
@@ -404,8 +405,7 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
   }
   .nav-devices-button[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
   .devices-menu {
-    position: absolute; left: 50%; top: calc(100% + 4px); z-index: 46;
-    transform: translateX(-50%); min-width: 168px; margin: 0; padding: 8px;
+    position: absolute; left: 0; top: calc(100% + 4px); z-index: 46; min-width: 168px; margin: 0; padding: 8px;
     list-style: none; background: var(--surface); border: 1px solid var(--line);
     border-radius: 8px; box-shadow: var(--shadow);
   }

@@ -81,6 +81,7 @@
   });
 
   /* Color menu */
+  var closeDevicesMenu = function () {};
   var colorMenu = document.getElementById("color-menu");
   var colorReturnFocus = null;
   function closeColorMenu(restoreFocus) {
@@ -92,6 +93,8 @@
   all("[data-color-button]").forEach(function (button) {
     button.addEventListener("click", function () {
       if (!colorMenu.hidden) { closeColorMenu(true); return; }
+      closeMenu(false);
+      closeDevicesMenu();
       colorReturnFocus = button;
       colorMenu.hidden = false;
       all("[data-color-button]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
@@ -135,6 +138,7 @@
   if (menuButton && nav) {
     menuButton.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
+      if (open) { closeColorMenu(false); closeDevicesMenu(); }
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
     });
@@ -151,15 +155,33 @@
     function setDevices(open) {
       devicesMenu.hidden = !open;
       devicesButton.setAttribute("aria-expanded", String(open));
+      if (open) closeColorMenu(false);
     }
+    closeDevicesMenu = function () { setDevices(false); };
     devicesButton.addEventListener("click", function () {
-      setDevices(devicesMenu.hidden);
+      var open = devicesMenu.hidden;
+      if (open) devicesMenu.removeAttribute("data-closed");
+      else devicesMenu.setAttribute("data-closed", "true");
+      setDevices(open);
     });
+    function hoverDevices() {
+      if (window.innerWidth >= 861 &&
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        devicesMenu.removeAttribute("data-closed");
+        setDevices(true);
+      }
+    }
+    function leaveDevices() {
+      devicesMenu.removeAttribute("data-closed");
+      setDevices(false);
+    }
+    devicesItem.addEventListener("mouseenter", hoverDevices);
     devicesItem.addEventListener("pointerenter", function (event) {
-      if (event.pointerType === "mouse" && window.innerWidth >= 861) setDevices(true);
+      if (event.pointerType === "mouse") hoverDevices();
     });
+    devicesItem.addEventListener("mouseleave", leaveDevices);
     devicesItem.addEventListener("pointerleave", function (event) {
-      if (event.pointerType === "mouse") setDevices(false);
+      if (event.pointerType === "mouse") leaveDevices();
     });
     devicesItem.addEventListener("focusout", function (event) {
       if (!devicesItem.contains(event.relatedTarget)) setDevices(false);
@@ -169,6 +191,7 @@
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !devicesMenu.hidden) {
+        devicesMenu.setAttribute("data-closed", "true");
         setDevices(false);
         devicesButton.focus();
       }
@@ -384,6 +407,10 @@
       iframe.focus();
     });
     frame.replaceWith(button);
+    var after = container.nextElementSibling;
+    if (after && after.tagName === "BR") after.remove();
+    else if (after && after.tagName === "P" && !after.textContent.trim() &&
+             after.querySelector("br")) after.remove();
   });
 
   /* Banner: hide the container once it is closed, so no blank space remains. */

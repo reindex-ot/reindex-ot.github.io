@@ -437,7 +437,8 @@
     var ticking = false;
     function syncToTopSize() {
       var scale = window.innerWidth <= 760
-        ? Math.min(1.12, Math.max(1, window.innerWidth / 390)) : 1;
+        ? Math.min(1.12, Math.max(1, window.innerWidth / 390))
+        : Math.min(1.25, Math.max(1, window.innerWidth / 1280));
       root.style.setProperty("--to-top-scale", String(scale));
     }
     function updateToTop() {

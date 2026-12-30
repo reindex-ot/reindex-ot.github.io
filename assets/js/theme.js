@@ -132,8 +132,14 @@
     var first = nav.querySelector(".nav-link");
     var controls = nav.querySelector(".controls-desktop");
     if (!first || !controls) return;
-    var left = first.getBoundingClientRect().left;
-    var right = controls.getBoundingClientRect().right;
+    var range = document.createRange();
+    range.selectNodeContents(first);
+    var left = range.getBoundingClientRect().left;
+    var icons = controls.querySelectorAll(".icon-button > *");
+    var lastIcon = icons[icons.length - 1];
+    var right = lastIcon
+      ? lastIcon.getBoundingClientRect().right
+      : controls.getBoundingClientRect().right;
     if (right > left) root.style.setProperty("--axis-width", Math.round(right - left) + "px");
   }
   window.addEventListener("resize", syncAxis);

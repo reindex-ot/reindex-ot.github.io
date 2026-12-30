@@ -282,19 +282,21 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .device-index li { padding: 0; }
 .device-index li:hover { background: none; }
 .device-index a {
-  display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 2px;
-  padding: 14px 8px; border-radius: 8px;
+  display: grid; grid-template-columns: 26px 84px minmax(0, 1fr) auto;
+  align-items: center; column-gap: 12px; row-gap: 2px;
+  padding: 14px 0; border-radius: 8px;
   color: var(--text); text-decoration: none; text-align: left;
 }
 .device-index a:hover { background: var(--surface-hover); }
-.device-icon { flex: 0 0 26px; width: 26px; color: var(--accent); line-height: 0; }
+.device-icon { width: 26px; color: var(--accent); line-height: 0; }
 .device-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.device-name { flex: 0 0 auto; min-width: 104px; font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.5; }
-.device-note { flex: 1 1 220px; min-width: 0; color: var(--muted); font-size: calc(14px * var(--scale)); line-height: 1.6; }
-.device-arrow { flex: 0 0 auto; margin-left: auto; color: var(--accent); font-size: 24px; line-height: 1; transition: transform .18s ease; }
+.device-name { font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.device-note { min-width: 0; color: var(--muted); font-size: calc(14px * var(--scale)); line-height: 1.6; }
+.device-arrow { color: var(--accent); font-size: 24px; line-height: 1; transition: transform .18s ease; }
 @media (max-width: 760px) {
-  .device-name { min-width: 92px; }
-  .device-note { order: 5; flex-basis: calc(100% - 40px); margin-left: 40px; }
+  .device-index a { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .device-note { grid-column: 2 / 4; }
+  .device-arrow { grid-column: 3; grid-row: 1; }
 }
 .device-index a:hover .device-arrow { transform: translateX(2px); }
 
@@ -345,7 +347,9 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
 
 /* Desktop */
 @media (min-width: 861px) {
+  :root { --axis-width: 52.5rem; }
   .site-header { padding-top: 28px; }
+  .header-inner { width: min(var(--axis-width), calc(100% - 32px)); }
   .site-logo { font-size: 26px; }
   .footer-logo { font-size: 22px; }
   .header-actions { display: none; }

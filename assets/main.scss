@@ -170,6 +170,7 @@ html[data-size="large"] .size-a { font-size: 21px; }
   color: var(--text); text-decoration: none; font-size: calc(15px * var(--scale));
 }
 .nav-link:hover { color: var(--accent); text-decoration: underline; text-decoration-skip-ink: none; text-underline-offset: .18em; }
+.nav-devices { display: none; }
 .nav-link[aria-current="page"] { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-skip-ink: none; text-decoration-thickness: 3px; text-underline-offset: .24em; }
 
 /* Color menu */
@@ -377,8 +378,32 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
     background: none; border-radius: 0; box-shadow: none;
   }
   .nav-list { display: flex; align-items: center; gap: 2px; }
-  .nav-group { display: none; }
+  .nav-group, .nav-device-mobile { display: none; }
   .nav-link { padding: 0 7px; font-size: 14px; white-space: nowrap; }
+  .nav-devices { display: block; position: relative; }
+  .nav-devices-button {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font-family: inherit; gap: 2px;
+  }
+  .nav-devices-button.is-current {
+    color: var(--accent); font-weight: 700; text-decoration: underline;
+    text-decoration-skip-ink: none; text-decoration-thickness: 3px; text-underline-offset: .24em;
+  }
+  .nav-chevron {
+    width: 16px; height: 16px; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform .18s ease;
+  }
+  .nav-devices-button[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
+  .devices-menu {
+    position: absolute; left: 50%; top: calc(100% + 4px); z-index: 46;
+    transform: translateX(-50%); min-width: 168px; margin: 0; padding: 8px;
+    list-style: none; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; box-shadow: var(--shadow);
+  }
+  .devices-menu[hidden] { display: none; }
+  .devices-menu .nav-link { padding: 0 10px; border-radius: 6px; }
+  .devices-menu .nav-link:hover { background: var(--surface-hover); }
   .color-menu { top: 84px; }
   .to-top { right: 24px; bottom: 24px; }
   .site-footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }

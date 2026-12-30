@@ -204,7 +204,9 @@
     });
 
     /* Table of contents from the top-level headings. */
-    var tocHeadings = all(".prose > h2").filter(function (h) { return h.id; });
+    var tocHeadings = all(".prose > h2").filter(function (h) {
+      return h.id && !h.classList.contains("video-title");
+    });
     var isDistributionPage = /^\/(nothing|xiaomi|sony|lenovo|hiby|other)\//.test(location.pathname);
     if (tocHeadings.length >= (isDistributionPage ? 1 : 3)) {
       var toc = document.createElement("nav");
@@ -345,14 +347,15 @@
       frame.before(container);
       container.appendChild(frame);
     }
-    var existingTitle = all(".video-title").some(function (heading) {
-      return heading.textContent.trim() === title;
-    });
-    if (container && videoTitles[id] && !existingTitle) {
-      var heading = document.createElement("h2");
+    if (container && videoTitles[id]) {
+      var matchingTitles = all(".video-title").filter(function (heading) {
+        return heading.textContent.trim() === title;
+      });
+      var heading = matchingTitles[0] || document.createElement("h2");
       heading.className = "video-title";
       heading.textContent = title;
       container.before(heading);
+      matchingTitles.slice(1).forEach(function (duplicate) { duplicate.remove(); });
     }
     var button = document.createElement("button");
     button.type = "button";

@@ -2,13 +2,12 @@
 layout: default
 ---
 <article>
-
-  <header class="pt-4 pb-3">
+  <header class="page-header">
+    {% assign distribution_urls = "/nothing/,/xiaomi/,/sony/,/lenovo/,/hiby/,/other/" | split: "," %}
+    {% if distribution_urls contains page.url %}<p class="eyebrow">DISTRIBUTION</p>{% endif %}
     <h1>{{ page.title | escape }}</h1>
   </header>
-
-  <div id="content">
+  <div class="prose" id="content">
     {{ content }}
   </div>
-
 </article>

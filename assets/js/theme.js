@@ -1,0 +1,315 @@
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var colorNames = {
+    purple: "Purple", teal: "Teal", blue: "Blue", bordeaux: "Bordeaux",
+    olive: "Olive", indigo: "Indigo", green: "Green", amber: "Amber",
+    plum: "Plum", slate: "Slate"
+  };
+
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  function all(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
+
+  /* Theme, accent color, text size */
+  function syncTheme() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    all("[data-theme-button]").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", dark ? "ライト表示に切り替える" : "ダーク表示に切り替える");
+    });
+  }
+  function syncAccent() {
+    var accent = root.getAttribute("data-accent") || "teal";
+    all("[data-color-button]").forEach(function (button) {
+      button.setAttribute("aria-label", "アクセントカラー: " + colorNames[accent] + "。色を選ぶ");
+    });
+    all("[data-accent-option]").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-accent-option") === accent));
+    });
+  }
+  function syncSize() {
+    var large = root.getAttribute("data-size") === "large";
+    all("[data-size-button]").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(large));
+      button.setAttribute("aria-label", large
+        ? "文字サイズ: 大きい。標準の文字に切り替える"
+        : "文字サイズ: 標準。大きい文字に切り替える");
+    });
+  }
+  all("[data-theme-button]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      store("reindex-theme", next);
+      syncTheme();
+    });
+  });
+  all("[data-size-button]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var next = root.getAttribute("data-size") === "large" ? "standard" : "large";
+      root.setAttribute("data-size", next);
+      store("reindex-size", next);
+      syncSize();
+      syncAxis();
+    });
+  });
+  syncTheme(); syncAccent(); syncSize();
+
+  /* Color menu */
+  var colorMenu = document.getElementById("color-menu");
+  var colorReturnFocus = null;
+  function closeColorMenu(restoreFocus) {
+    if (!colorMenu || colorMenu.hidden) return;
+    colorMenu.hidden = true;
+    all("[data-color-button]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    if (restoreFocus && colorReturnFocus) colorReturnFocus.focus();
+  }
+  all("[data-color-button]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (!colorMenu.hidden) { closeColorMenu(true); return; }
+      colorReturnFocus = button;
+      colorMenu.hidden = false;
+      all("[data-color-button]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+      var current = colorMenu.querySelector('[aria-pressed="true"]');
+      if (current) current.focus();
+    });
+  });
+  all("[data-accent-option]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var accent = button.getAttribute("data-accent-option");
+      root.setAttribute("data-accent", accent);
+      store("reindex-accent", accent);
+      syncAccent();
+      closeColorMenu(true);
+    });
+  });
+  document.addEventListener("click", function (event) {
+    if (colorMenu && !colorMenu.hidden &&
+        !colorMenu.contains(event.target) &&
+        !event.target.closest("[data-color-button]")) {
+      closeColorMenu(false);
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeColorMenu(true);
+      closeMenu(true);
+    }
+  });
+
+  /* Mobile menu */
+  var menuButton = document.querySelector("[data-menu-button]");
+  var nav = document.getElementById("site-nav");
+  function closeMenu(restoreFocus) {
+    if (!nav || !nav.classList.contains("is-open")) return;
+    nav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "メニューを開く");
+    if (restoreFocus) menuButton.focus();
+  }
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    });
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeMenu(false);
+    });
+  }
+
+  /* Desktop: body width follows the navigation span, end to end. */
+  function syncAxis() {
+    if (window.innerWidth < 861 || !nav) {
+      root.style.removeProperty("--axis-width");
+      return;
+    }
+    var first = nav.querySelector(".nav-link");
+    var controls = nav.querySelector(".controls-desktop");
+    if (!first || !controls) return;
+    var left = first.getBoundingClientRect().left;
+    var right = controls.getBoundingClientRect().right;
+    if (right > left) root.style.setProperty("--axis-width", Math.round(right - left) + "px");
+  }
+  window.addEventListener("resize", syncAxis);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncAxis);
+  syncAxis();
+
+  /* Heading levels: keep the order, remove the jumps. */
+  var prose = document.querySelector(".prose");
+  if (prose) {
+    var headings = all(".prose h2, .prose h3, .prose h4, .prose h5, .prose h6")
+      .filter(function (h) { return !h.closest(".device-index"); });
+    var levels = [];
+    headings.forEach(function (h) {
+      var level = Number(h.tagName.slice(1));
+      if (levels.indexOf(level) === -1) levels.push(level);
+    });
+    levels.sort();
+    headings.forEach(function (h) {
+      var original = Number(h.tagName.slice(1));
+      var next = Math.min(2 + levels.indexOf(original), 6);
+      var text = h.textContent.trim();
+      if (text.indexOf("■") === 0) {
+        h.classList.add("heading-device");
+        h.firstChild && (h.textContent = text.replace(/^■\s*/, ""));
+      }
+      if (original >= 6) h.classList.add("heading-note");
+      if (next !== original) {
+        var replacement = document.createElement("h" + next);
+        Array.prototype.forEach.call(h.attributes, function (attr) {
+          replacement.setAttribute(attr.name, attr.value);
+        });
+        replacement.innerHTML = h.innerHTML;
+        h.replaceWith(replacement);
+      }
+    });
+
+    /* Table of contents from the top-level headings. */
+    var tocHeadings = all(".prose > h2").filter(function (h) { return h.id; });
+    if (tocHeadings.length >= 3) {
+      var toc = document.createElement("nav");
+      toc.className = "toc";
+      toc.setAttribute("aria-label", "ページ内目次");
+      var isDistribution = /^\/(nothing|xiaomi|sony|lenovo|hiby|other)\//.test(location.pathname);
+      var label = document.createElement("p");
+      label.className = "eyebrow";
+      label.textContent = isDistribution ? "DOWNLOADS / INDEX" : "INDEX";
+      var list = document.createElement("ul");
+      tocHeadings.forEach(function (h) {
+        var item = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = "#" + h.id;
+        link.textContent = h.textContent.trim();
+        link.addEventListener("click", function () {
+          window.setTimeout(function () {
+            h.setAttribute("tabindex", "-1");
+            h.focus({ preventScroll: true });
+          }, 350);
+        });
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      toc.appendChild(label);
+      toc.appendChild(list);
+      prose.insertBefore(toc, tocHeadings[0]);
+    }
+
+    /* Header image and QR images */
+    var firstImage = prose.querySelector("img");
+    if (firstImage && /vivlos|stillinlove|copanorickey/.test(firstImage.getAttribute("src") || "")) {
+      firstImage.classList.add("header-image");
+      firstImage.removeAttribute("width");
+      firstImage.setAttribute("fetchpriority", "high");
+    }
+    all(".prose img").forEach(function (img, index) {
+      if (/frp\.png|kyash_qr\.png/.test(img.getAttribute("src") || "")) {
+        img.classList.add("qr-image");
+        img.removeAttribute("width");
+      }
+      img.setAttribute("decoding", "async");
+      if (index > 0) img.setAttribute("loading", "lazy");
+    });
+
+    /* External links: note for screen readers, safe new tabs. */
+    all(".prose a[href]").forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      if (link.target === "_blank") link.rel = "noopener";
+      if (/^https?:\/\//.test(href) && link.hostname !== location.hostname &&
+          !link.querySelector("img") && link.textContent.trim()) {
+        var note = document.createElement("span");
+        note.className = "sr-only";
+        note.textContent = " (外部サイト)";
+        link.appendChild(note);
+      }
+    });
+
+    /* SoundCloud embed keeps its own code; only the width follows the text. */
+    all('.prose iframe[src*="soundcloud.com"]').forEach(function (frame) {
+      frame.setAttribute("title", "SoundCloudプレーヤー");
+      frame.removeAttribute("width");
+    });
+
+    /* Coupon copy */
+    var toast = document.querySelector("[data-toast]");
+    var toastTimer = null;
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () { toast.hidden = true; }, 2400);
+    }
+    all(".prose strong").forEach(function (strong) {
+      if (strong.textContent.trim() !== "reindex") return;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-button";
+      button.textContent = "コピー";
+      button.setAttribute("aria-label", "クーポンコード reindex をコピー");
+      button.addEventListener("click", function () {
+        function done() { showToast("クーポンコードをコピーしました"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("reindex").then(done, function () {
+            showToast("コピーできませんでした");
+          });
+        } else {
+          showToast("コピーできませんでした");
+        }
+      });
+      strong.after(button);
+    });
+  }
+
+  /* YouTube: thumbnail first, youtube-nocookie after a click. */
+  all('.video-container iframe[src*="youtube.com/embed/"]').forEach(function (frame) {
+    var match = (frame.getAttribute("src") || "").match(/youtube\.com\/embed\/([\w-]+)/);
+    if (!match) return;
+    var id = match[1];
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "video-facade";
+    button.setAttribute("aria-label", "YouTube動画を再生");
+    var img = document.createElement("img");
+    img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    var play = document.createElement("span");
+    play.className = "video-play";
+    play.setAttribute("aria-hidden", "true");
+    play.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
+    button.appendChild(img);
+    button.appendChild(play);
+    button.addEventListener("click", function () {
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      iframe.title = "YouTube動画";
+      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      button.replaceWith(iframe);
+      iframe.focus();
+    });
+    frame.replaceWith(button);
+  });
+
+  /* Back to top */
+  var toTop = document.querySelector("[data-to-top]");
+  if (toTop) {
+    var ticking = false;
+    function updateToTop() {
+      toTop.hidden = window.scrollY < 600;
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateToTop); }
+    }, { passive: true });
+    updateToTop();
+    toTop.addEventListener("click", function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  }
+})();

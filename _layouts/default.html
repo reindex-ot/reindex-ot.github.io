@@ -1,29 +1,19 @@
----
-layout: compress
----
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
-
-  {% include head.html %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP&display=swap" rel="stylesheet">
-
-  <body>
-
-    {% include header.html %}
-
-    <main aria-label="Content">
-      <div id="content-container" class="container">
-        {{ content }}
-      </div>
-    </main>
-
-    {% include footer.html %}
-
-  </body>
-
-  <!-- トップへ戻るボタン -->
-  <a href="#" id="page-top">SCROLL</a>
-
+<html lang="{{ page.lang | default: site.lang | default: 'ja' }}">
+{% include head.html %}
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  {% include header.html %}
+  <main class="site-main" id="main" tabindex="-1">
+    <div class="axis">
+      {{ content }}
+    </div>
+  </main>
+  {% include footer.html %}
+  <button type="button" class="to-top" data-to-top aria-label="トップへ戻る" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+  </button>
+  <p class="toast" data-toast role="status" aria-live="polite" hidden></p>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+</body>
 </html>

@@ -1,52 +1,33 @@
 ---
 layout: default
 ---
-
-<header class="pt-3 mb-3">
+<div class="prose home-prose">
   {{ content }}
-</header>
+</div>
 
-<div id="content">
-
-  {% if site.paginate %}
-    {% assign posts = paginator.posts %}
-  {% else %}
-    {% assign posts = site.posts %}
-  {% endif %}
-
-  <ul class="list-unstyled m-0">
+{% if site.paginate %}
+  {% assign posts = paginator.posts %}
+{% else %}
+  {% assign posts = site.posts %}
+{% endif %}
+{% if posts.size > 0 %}
+<section class="post-list" aria-label="記事">
+  <ul>
     {% assign date_format = site.minima_reboot.date_format | default: "%b %-d, %Y" %}
     {% for post in posts %}
-      <li class="py-2">
-        <span class="text-secondary">{{ post.date | date: date_format }}</span>
-
-        <h1 class="mt-1 mb-3 h3">
-          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-        </h1>
-
-        <div class="text-justify">
-          {{ post.excerpt }}
-        </div>
-      </li>
+    <li>
+      <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time></p>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      {{ post.excerpt }}
+    </li>
     {% endfor %}
   </ul>
-
-  {% if site.paginate %}
-  <nav class="py-1" aria-label="Blog page navigation">
-    {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path | relative_url }}">&laquo; Previous</a>
-    {% endif %}
-
-    Page: {{ paginator.page }} of {{ paginator.total_pages }}
-
-    {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | relative_url }}">Next &raquo;</a>
-    {% endif %}
+  {% if site.paginate and paginator.total_pages > 1 %}
+  <nav class="pagination" aria-label="記事ページ">
+    {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">前へ</a>{% endif %}
+    <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">次へ</a>{% endif %}
   </nav>
   {% endif %}
-
-  {% if site.plugins contains "jekyll-feed" %}
-    <a href="{{ "/feed.xml" | relative_url }}"><div id="rss-icon" class="mb-2"></div></a>
-  {% endif %}
-
-</div>
+</section>
+{% endif %}

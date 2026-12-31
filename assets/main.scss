@@ -161,12 +161,6 @@ html[data-theme-mode="dark"] .icon-auto { display: none; }
   background: var(--accent); border: 2px solid var(--surface);
   box-shadow: 0 0 0 1px var(--line);
 }
-html[data-accent-mode="random"] .color-dot {
-  background: conic-gradient(#6d28a8 0 20%, #175e63 20% 40%, #1d4f91 40% 60%, #7d5200 60% 80%, #7c2d5e 80% 100%);
-}
-html[data-theme="dark"][data-accent-mode="random"] .color-dot {
-  background: conic-gradient(#c9a6ec 0 20%, #8fc7c9 20% 40%, #9dbfe9 40% 60%, #ecc887 60% 80%, #e7afd2 80% 100%);
-}
 .size-a { font-weight: 700; font-size: 15px; line-height: 1; transition: font-size .18s ease; }
 html[data-size="large"] .size-a { font-size: 21px; }
 .menu-lines { display: grid; gap: 5px; justify-items: center; }
@@ -224,7 +218,8 @@ html[data-size="large"] .size-a { font-size: 21px; }
 .swatch-olive { background: #4f621c; } .swatch-indigo { background: #3f4a9e; }
 .swatch-green { background: #21663a; } .swatch-amber { background: #7d5200; }
 .swatch-plum { background: #7c2d5e; } .swatch-slate { background: #42536b; }
-.swatch-random { background: conic-gradient(#6d28a8 0 20%, #175e63 20% 40%, #1d4f91 40% 60%, #7d5200 60% 80%, #7c2d5e 80% 100%); }
+/* Randomのドットは、リスト内もヘッダーも同じ複数色で表示する */
+.swatch-random, html[data-accent-mode="random"] .color-dot { background: conic-gradient(#6d28a8 0 20%, #175e63 20% 40%, #1d4f91 40% 60%, #7d5200 60% 80%, #7c2d5e 80% 100%); }
 html[data-theme="dark"] .swatch-purple { background: #c9a6ec; }
 html[data-theme="dark"] .swatch-teal { background: #8fc7c9; }
 html[data-theme="dark"] .swatch-blue { background: #9dbfe9; }
@@ -235,7 +230,7 @@ html[data-theme="dark"] .swatch-green { background: #9bd3ac; }
 html[data-theme="dark"] .swatch-amber { background: #ecc887; }
 html[data-theme="dark"] .swatch-plum { background: #e7afd2; }
 html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
-html[data-theme="dark"] .swatch-random { background: conic-gradient(#c9a6ec 0 20%, #8fc7c9 20% 40%, #9dbfe9 40% 60%, #ecc887 60% 80%, #e7afd2 80% 100%); }
+html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode="random"] .color-dot { background: conic-gradient(#c9a6ec 0 20%, #8fc7c9 20% 40%, #9dbfe9 40% 60%, #ecc887 60% 80%, #e7afd2 80% 100%); }
 
 /* Main and prose */
 .site-main { flex: 1 0 auto; width: 100%; padding: 20px 0 72px; }

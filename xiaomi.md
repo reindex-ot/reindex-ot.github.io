@@ -7,7 +7,7 @@ permalink: /xiaomi/
 ## ■ Redmi Note 10 JE (XIG02)
 ### Redme Note 10 JE Fastboot ROM (SourceForge)
 
-<h4 id="-the-partition-size-has-changed-since-v14040-it-is-recommended-to-ota-with-v130100-just-to-be-safe" class="heading-note">⚠ The partition size has changed since "v14.0.4.0". It is recommended to OTA with "v13.0.10.0" just to be safe.</h4>
+<h4 id="-the-partition-size-has-changed-since-v14040-it-is-recommended-to-ota-with-v130100-just-to-be-safe" class="heading-note">⚠ The partition size has changed since “v14.0.4.0”. It is recommended to OTA with “v13.0.10.0” just to be safe.</h4>
 
 <h4 id="v14040以降からパーティションのサイズが変っています念の為に一度v130100でotaを行なう事を推奨します" class="heading-note">「v14.0.4.0」以降からパーティションのサイズが変っています。念の為に一度「v13.0.10.0」でOTAを行なう事を推奨します。</h4>
 - [v12.5.12.0 (RKRJPKD)](https://sourceforge.net/projects/redmi-note-10-je-rom/files/FastbootROM/Xiaomi_Iris_XIG02_MIUI_V12.5.12.0_RKRJPKD.rar/download)
@@ -32,7 +32,7 @@ permalink: /xiaomi/
 - [Redmi Note 10 JE FeliCa Module](https://github.com/reindex-ot/magisk-module-iris-felica/releases)
 
 ### XIG02 Tools
-<h4 id="remove-bloatware-etc" class="heading-note">Remove Bloatware etc...</h4>
+<h4 id="remove-bloatware-etc" class="heading-note">Remove Bloatware etc…</h4>
 - [XIG02 Bloatware Remover & Disabler](https://drive.google.com/uc?export=download&id=1EMQ6pax-Boj67xyCixEF7Ql5oX_CtHKe)
 - [Fuck AppCloud (AppCloud Disabler)](https://drive.google.com/uc?export=download&id=1C8Uszdsie91VcHmIpTP8EIxq9sQJ-IDu)
 - [Restore AppCloud](https://drive.google.com/uc?export=download&id=1axGXUpmbaTE0uqQWoNvOerHUoEeWtYv2)

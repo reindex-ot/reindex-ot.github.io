@@ -18,7 +18,7 @@ permalink: /hiby/
 
 ### HiBy Digital M300 Fastboot ROM (GoogleDrive)
 <h4 id="注意-v100の環境はfastboot-reboot-fastbootを実行してfastbootdにしてください" class="heading-note">注意: v1.00の環境は「fastboot reboot fastboot」を実行してfastbootdにしてください。</h4>
-<h4 id="note-v100-environments-run-fastboot-reboot-fastboot-to-fastbootd" class="heading-note">Note: v1.00 environments, run "fastboot reboot fastboot" to fastbootd.</h4>
+<h4 id="note-v100-environments-run-fastboot-reboot-fastboot-to-fastbootd" class="heading-note">Note: v1.00 environments, run “fastboot reboot fastboot” to fastbootd.</h4>
 - [1.00_20230927-2114](https://drive.google.com/uc?export=download&id=1Aywc2RWcB8_gExvD0p1k7vDU7cNWznSa)
 - [1.20_20231212-1639](https://drive.google.com/uc?export=download&id=1dQoBf22J6XoeNBTU2W-FwVXvG340nzqW)
 - [1.30_20240126-1851](https://drive.google.com/uc?export=download&id=1fgp74rAQTD4oubPlEfxVQf_P3cNWpj9E)

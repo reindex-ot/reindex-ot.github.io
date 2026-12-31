@@ -11,6 +11,11 @@
   --accent: #175e63;
   --accent-soft: #e3efec;
   --shadow: 0 2px 6px rgba(34, 36, 31, .14), 0 10px 24px rgba(34, 36, 31, .10);
+  /* Menu translucency: light paper needs a lower opacity and less blur
+     than dark, or the backdrop disappears into the same paper color. */
+  --menu-alpha: 80%;
+  --menu-blur: 14px;
+  --menu-saturate: 1.25;
   --scale: 1;
   --axis-width: 42rem;
   --to-top-scale: 1;
@@ -31,6 +36,9 @@ html[data-theme="dark"] {
   --line: #3a3e36;
   --accent-soft: #243330;
   --shadow: 0 2px 6px rgba(0, 0, 0, .38), 0 10px 24px rgba(0, 0, 0, .30);
+  --menu-alpha: 88%;
+  --menu-blur: 18px;
+  --menu-saturate: 1.05;
 }
 html[data-size="large"] { --scale: 1.125; }
 
@@ -176,8 +184,8 @@ html[data-size="large"] .size-a { font-size: 21px; }
   display: none; position: absolute; left: 0; right: 0; top: calc(100% + 12px); z-index: 45;
   max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
   padding: 8px 16px; background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.05); backdrop-filter: blur(18px) saturate(1.05);
+  background: color-mix(in srgb, var(--bg) var(--menu-alpha), transparent);
+  -webkit-backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate)); backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate));
   border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow);
 }
 .site-nav.is-open { display: block; }
@@ -470,8 +478,8 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
   .devices-menu {
     position: absolute; left: 0; top: calc(100% + 4px); z-index: 46; min-width: 168px; margin: 0; padding: 8px;
     list-style: none; background: var(--surface);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.05); backdrop-filter: blur(18px) saturate(1.05);
+    background: color-mix(in srgb, var(--surface) var(--menu-alpha), transparent);
+    -webkit-backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate)); backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate));
     border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow);
   }
   .devices-menu[hidden] { display: none; }

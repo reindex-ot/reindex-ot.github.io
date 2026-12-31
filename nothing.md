@@ -107,7 +107,7 @@ If you don't do that, you'll get bricked. Okay?
 - [v3.0.0-250113-1723](https://github.com/reindex-ot/boot.img_repo/raw/main/nothing/phone2/Pong_boot_v3.0.0-250113-1723.zip)
 
 ### Nothing Phone(2) Global Fastboot ROM (SourceForge)
-<h4 id="dont-use-in-pong_eea-and-pong_ind-environments" class="heading-note">⚠Don't use in Pong_EEA and Pong_IND environments!!</h4>
+<h4 id="dont-use-in-pong_eea-and-pong_ind-environments" class="heading-note">⚠Don’t use in Pong_EEA and Pong_IND environments!!</h4>
 - [v2.0.2](https://sourceforge.net/projects/nothingphone-2-rom/files/Fastboot%20ROM/Pong_FastbootROM_v2.0.2.7z/download)
 - [v2.0.2a](https://sourceforge.net/projects/nothingphone-2-rom/files/Fastboot%20ROM/Pong_FastbootROM_v2.0.2a.7z/download)
 - [v2.0.3](https://sourceforge.net/projects/nothingphone-2-rom/files/Fastboot%20ROM/Pong_FastbootROM_v2.0.3.7z/download)

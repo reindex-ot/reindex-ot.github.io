@@ -231,7 +231,10 @@ html[data-size="large"] .size-a { font-size: 21px; }
 .color-menu {
   position: absolute; right: 0; top: 68px; z-index: 50;
   width: 196px; max-height: calc(100dvh - 84px); overflow-y: auto; padding: 14px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) var(--menu-alpha), transparent);
+  -webkit-backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate)); backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate));
+  border: 1px solid var(--line); border-radius: 8px;
   box-shadow: var(--shadow);
 }
 .color-menu .eyebrow { margin-bottom: 6px; }
@@ -530,7 +533,7 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
 }
 @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {
   .site-nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .devices-menu { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .devices-menu, .color-menu { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

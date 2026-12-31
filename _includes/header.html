@@ -43,7 +43,7 @@
     <div class="color-menu" id="color-menu" hidden>
       <p class="eyebrow" id="color-menu-label">COLOR</p>
       <ul class="color-list" aria-labelledby="color-menu-label">
-        {% assign colors = "Purple:purple,Teal:teal,Blue:blue,Bordeaux:bordeaux,Olive:olive,Indigo:indigo,Green:green,Amber:amber,Plum:plum,Slate:slate" | split: "," %}
+        {% assign colors = "Purple:purple,Teal:teal,Blue:blue,Bordeaux:bordeaux,Olive:olive,Indigo:indigo,Green:green,Amber:amber,Plum:plum,Slate:slate,Random:random" | split: "," %}
         {% for color in colors %}
           {% assign parts = color | split: ":" %}
           <li><button type="button" class="color-option" data-accent-option="{{ parts[1] }}" aria-pressed="false">

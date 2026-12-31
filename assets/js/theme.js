@@ -4,11 +4,15 @@
   var colorNames = {
     purple: "Purple", teal: "Teal", blue: "Blue", bordeaux: "Bordeaux",
     olive: "Olive", indigo: "Indigo", green: "Green", amber: "Amber",
-    plum: "Plum", slate: "Slate"
+    plum: "Plum", slate: "Slate", random: "Random"
   };
+  var accentColors = ["purple", "teal", "blue", "bordeaux", "olive", "indigo", "green", "amber", "plum", "slate"];
 
   function store(key, value) {
     try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  function unstore(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
   }
   function all(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
 
@@ -41,11 +45,19 @@
   else if (themeMedia.addListener) themeMedia.addListener(onSystemThemeChange);
   function syncAccent() {
     var accent = root.getAttribute("data-accent") || "teal";
+    var mode = root.getAttribute("data-accent-mode") || accent;
+    var label = mode === "random" ? "Random（現在: " + colorNames[accent] + "）" : colorNames[accent];
     all("[data-color-button]").forEach(function (button) {
-      button.setAttribute("aria-label", "アクセントカラー: " + colorNames[accent] + "。色を選ぶ");
+      button.setAttribute("aria-label", "アクセントカラー: " + label + "。色を選ぶ");
     });
     all("[data-accent-option]").forEach(function (button) {
-      button.setAttribute("aria-pressed", String(button.getAttribute("data-accent-option") === accent));
+      var option = button.getAttribute("data-accent-option");
+      button.setAttribute("aria-pressed", String(option === mode));
+      if (option === "random") {
+        button.setAttribute("aria-label", mode === "random"
+          ? "Random（現在: " + colorNames[accent] + "）。選び直すと別の色になる"
+          : "Random。既存の10色からランダムに選ぶ");
+      }
     });
   }
   function syncSize() {
@@ -104,9 +116,19 @@
   });
   all("[data-accent-option]").forEach(function (button) {
     button.addEventListener("click", function () {
-      var accent = button.getAttribute("data-accent-option");
+      var option = button.getAttribute("data-accent-option");
+      var accent = option;
+      if (option === "random") {
+        var current = root.getAttribute("data-accent");
+        var choices = accentColors.filter(function (color) { return color !== current; });
+        accent = choices[Math.floor(Math.random() * choices.length)];
+        store("reindex-accent-random", accent);
+      } else {
+        unstore("reindex-accent-random");
+      }
       root.setAttribute("data-accent", accent);
-      store("reindex-accent", accent);
+      root.setAttribute("data-accent-mode", option);
+      store("reindex-accent", option);
       syncAccent();
       closeColorMenu(true);
     });

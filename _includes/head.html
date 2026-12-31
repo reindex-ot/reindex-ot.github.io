@@ -39,6 +39,7 @@
         randomAccent = choices[Math.floor(Math.random() * choices.length)];
         try { localStorage.setItem("reindex-accent-random", randomAccent); } catch (e) {}
         accent = randomAccent;
+        root.setAttribute("data-accent-shuffled", "1");
       } else if (accents.indexOf(accent) === -1) {
         accent = "teal";
         accentMode = accent;

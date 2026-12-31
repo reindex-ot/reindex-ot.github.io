@@ -87,15 +87,38 @@
       syncAxis();
     });
   });
-  syncTheme(); syncAccent(); syncSize();
-  window.addEventListener("pageshow", function (event) {
-    if (!event.persisted || root.getAttribute("data-accent-mode") !== "random") return;
+  function shuffleAccent() {
     var current = root.getAttribute("data-accent");
-    var choices = accentColors.filter(function (color) { return color !== current; });
+    var previous = null;
+    try { previous = localStorage.getItem("reindex-accent-random"); } catch (e) {}
+    var choices = accentColors.filter(function (color) {
+      return color !== current && color !== previous;
+    });
+    if (!choices.length) choices = accentColors.filter(function (color) { return color !== current; });
     var accent = choices[Math.floor(Math.random() * choices.length)];
     root.setAttribute("data-accent", accent);
+    root.setAttribute("data-accent-mode", "random");
     store("reindex-accent-random", accent);
     syncAccent();
+  }
+  /* 古いHTMLがキャッシュから表示されても、保存済みのRandom設定を読み直して
+     ページを開くたびに色を変える。head側で変更済みの場合は二重に変えない。 */
+  var storedAccentMode = null;
+  try { storedAccentMode = localStorage.getItem("reindex-accent"); } catch (e) {}
+  if (storedAccentMode === "random" && !root.hasAttribute("data-accent-shuffled")) {
+    shuffleAccent();
+  }
+  syncTheme(); syncAccent(); syncSize();
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    var mode = null;
+    try { mode = localStorage.getItem("reindex-accent"); } catch (e) {}
+    if (mode === "random") shuffleAccent();
+  });
+  document.addEventListener("prerenderingchange", function () {
+    var mode = null;
+    try { mode = localStorage.getItem("reindex-accent"); } catch (e) {}
+    if (mode === "random") shuffleAccent();
   });
   document.addEventListener("visibilitychange", function () {
     root.setAttribute("data-page-hidden", String(document.hidden));

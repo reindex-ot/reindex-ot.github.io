@@ -9,14 +9,14 @@ permalink: /link/
 殆どが日本語訳で開発のお手伝いをしている物になります。<br>
 ...その他にも色々日本語化してるけどね。
 
-#### ■ Android ROM
+## ■ Android ROM
 
 - [Miku UI](https://github.com/Miku-UI/manifesto)
 - [Project Elixir](https://projectelixiros.com/)
 - [AOSPA](https://paranoidandroid.co/)
 - [LeafOS](https://leafos.org/)
 
-#### ■ Android Apps
+## ■ Android Apps
 
 - [Gramophone](https://github.com/AkaneTan/Gramophone/)
 - [Graysky](https://graysky.app/)
@@ -32,7 +32,7 @@ permalink: /link/
 - [EasyEUICC & OpenEUICC](https://gitea.angry.im/PeterCxy/OpenEUICC)
 - [MissingCore Music](https://github.com/MissingCore/Music)
 
-#### ■ Windows Apps
+## ■ Windows Apps
 
 - [DMMGamePlayerFastLauncher](https://github.com/fa0311/DMMGamePlayerFastLauncher/)
 - [obs-multi-rtmp](https://sorayuki.github.io/obs-multi-rtmp/)
@@ -54,11 +54,11 @@ permalink: /link/
 - [Xreveal](https://www.xreveal.com/)
 - [Ryzen Master (Unofficial)](https://github.com/reindex-ot/RyzenMaster_localization_repo)
 
-#### ■ Web Browser Add-Ons
+## ■ Web Browser Add-Ons
 
 - [FastStream](https://faststream.online/)
 
-#### ■ お世話になっている所や人
+## ■ お世話になっている所や人
 
 中の人がお世話になっている所や人をまとめています。
 
@@ -78,7 +78,7 @@ permalink: /link/
 - [電脳秘密基地 土浦店](https://x.com/dennou_3)
 
 
-#### ■ 個人的に追っている物
+## ■ 個人的に追っている物
 
 完全に個人的すぎる物です。<br>
 「誰得ですか?」と言われる。多分。
@@ -114,7 +114,7 @@ permalink: /link/
 - [Wired Sound For Wired People](https://fauux.neocities.org/)
 - [The Cutting Room Floor](https://tcrf.net/)
 
-#### ■ 食品
+## ■ 食品
 
 個人的に気になってる物や好きな物。<br>
 これまた「誰得?」と言われる。多分。

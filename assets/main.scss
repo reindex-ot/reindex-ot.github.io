@@ -285,6 +285,8 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
 .home-prose > h2 { margin-top: 1.4em; }
 .prose h3 { font-size: calc(17px * var(--scale)); line-height: 1.5; margin: 1.8em 0 .6em; font-weight: 700; }
 .prose h4, .prose h5, .prose h6 { font-size: calc(16px * var(--scale)); line-height: 1.6; margin: 1.6em 0 .5em; font-weight: 700; }
+/* A heading whose level was raised to keep the order keeps its former size. */
+.prose .heading-size-4 { font-size: calc(16px * var(--scale)); line-height: 1.6; margin: 1.6em 0 .5em; font-weight: 700; }
 .prose .heading-device { font-size: calc(17px * var(--scale)); }
 .prose .heading-note { color: var(--muted); font-size: calc(14px * var(--scale)); font-weight: 400; }
 .prose ul, .prose ol { margin: 0 0 1.4em; padding-left: 0; list-style: none; counter-reset: prose-item; }
@@ -307,7 +309,7 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
 .prose th, .prose td { padding: 8px 10px; text-align: left; vertical-align: top; }
 .prose hr { border: 0; margin: 2.4em 0; }
 .prose iframe { max-width: 100%; border: 0; border-radius: 8px; }
-.prose iframe[src*="soundcloud.com"] { width: 100% !important; }
+.prose iframe[src*="soundcloud.com"] { width: 100% !important; overflow: hidden; }
 .prose .note-warning {
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
   color: var(--text); font-size: calc(15px * var(--scale)); font-weight: 500;

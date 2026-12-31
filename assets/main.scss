@@ -137,6 +137,7 @@ a:focus-visible { text-decoration-thickness: 3px; text-underline-offset: .22em; 
 .site-logo:hover .ast-svg, .site-logo:focus-visible .ast-svg {
   animation: ast-gust 1.3s cubic-bezier(.16, .84, .3, 1) 1 forwards;
 }
+.footer-logo .ast, .footer-logo:hover .ast-svg, .footer-logo:focus-visible .ast-svg { animation: none; }
 html[data-page-hidden="true"] .ast, html[data-page-hidden="true"] .ast-svg { animation-play-state: paused; }
 .header-actions { display: flex; align-items: center; margin-right: -12px; }
 .controls { display: flex; align-items: center; }

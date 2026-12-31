@@ -161,6 +161,12 @@ html[data-theme-mode="dark"] .icon-auto { display: none; }
   background: var(--accent); border: 2px solid var(--surface);
   box-shadow: 0 0 0 1px var(--line);
 }
+html[data-accent-mode="random"] .color-dot {
+  background: conic-gradient(#6d28a8 0 20%, #175e63 20% 40%, #1d4f91 40% 60%, #7d5200 60% 80%, #7c2d5e 80% 100%);
+}
+html[data-theme="dark"][data-accent-mode="random"] .color-dot {
+  background: conic-gradient(#c9a6ec 0 20%, #8fc7c9 20% 40%, #9dbfe9 40% 60%, #ecc887 60% 80%, #e7afd2 80% 100%);
+}
 .size-a { font-weight: 700; font-size: 15px; line-height: 1; transition: font-size .18s ease; }
 html[data-size="large"] .size-a { font-size: 21px; }
 .menu-lines { display: grid; gap: 5px; justify-items: center; }

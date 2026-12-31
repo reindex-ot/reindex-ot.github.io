@@ -151,7 +151,6 @@ a:focus-visible { text-decoration-thickness: 3px; text-underline-offset: .22em; 
 }
 html[data-page-hidden="true"] .ast, html[data-page-hidden="true"] .ast-svg { animation-play-state: paused; }
 .header-actions { display: flex; align-items: center; margin-right: -12px; }
-.header-actions .controls { margin-right: 6px; }
 /* 3項目は容器なしで、アイコンだけを並べる */
 .controls { display: flex; align-items: center; }
 .icon-button {

@@ -33,11 +33,10 @@
   --accent: #175e63;
   --accent-soft: #e3efec;
   --shadow: 0 2px 6px rgba(34, 36, 31, .14), 0 10px 24px rgba(34, 36, 31, .10);
-  /* Menu translucency: light paper needs a lower opacity and less blur
-     than dark, or the backdrop disappears into the same paper color. */
-  --menu-alpha: 80%;
-  --menu-blur: 14px;
-  --menu-saturate: 1.25;
+  /* Menu translucency: same opacity, blur and saturation in light and dark. */
+  --menu-alpha: 88%;
+  --menu-blur: 18px;
+  --menu-saturate: 1.05;
   --scale: 1;
   --axis-width: 42rem;
   --to-top-scale: 1;

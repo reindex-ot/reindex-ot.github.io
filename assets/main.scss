@@ -151,6 +151,7 @@ a:focus-visible { text-decoration-thickness: 3px; text-underline-offset: .22em; 
 }
 html[data-page-hidden="true"] .ast, html[data-page-hidden="true"] .ast-svg { animation-play-state: paused; }
 .header-actions { display: flex; align-items: center; margin-right: -12px; }
+.header-actions .controls { margin-right: 6px; }
 /* 3項目は容器なしで、アイコンだけを並べる */
 .controls { display: flex; align-items: center; }
 .icon-button {
@@ -401,7 +402,7 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
 .site-footer { flex: none; border-top: 1px solid var(--line); padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); }
 .footer-inner { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: relative; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
-.controls-footer { margin-right: -12px; }
+.controls-footer { margin-right: -6px; }
 .controls-footer .icon-button { width: 44px; min-width: 44px; height: 44px; }
 .footer-inner .color-menu-footer { top: auto; bottom: calc(100% + 8px); }
 .footer-logo { font-size: 22px; }
@@ -418,10 +419,10 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
 
 /* Back to top and toast */
 .to-top {
-  position: fixed; right: max(16px, env(safe-area-inset-right));
+  position: fixed; right: max(22px, env(safe-area-inset-right));
   bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
-  width: calc(56px * var(--to-top-scale)); height: calc(72px * var(--to-top-scale));
-  min-width: 56px; min-height: 72px; padding: 8px 0 6px;
+  width: calc(60px * var(--to-top-scale)); height: calc(76px * var(--to-top-scale));
+  min-width: 60px; min-height: 76px; padding: 8px 0 6px;
   display: flex; flex-direction: column; gap: 1px; align-items: center; justify-content: center;
   background: var(--surface); color: var(--accent);
   border: 1px solid var(--line); border-radius: 8px;
@@ -495,14 +496,14 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
   .devices-menu .nav-link { padding: 0 10px; border-radius: 6px; }
   .devices-menu .nav-link:hover { background: var(--surface-hover); }
   .color-menu { top: 84px; }
-  .to-top { right: 24px; bottom: 24px; }
+  .to-top { right: 30px; bottom: 24px; }
   .site-footer { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
   .site-logo { font-size: clamp(18px, 5.6vw, 22px); }
   .icon-button { width: 40px; min-width: 40px; }
   .header-actions { margin-right: -10px; }
-  .controls-footer { margin-right: -10px; }
+  .controls-footer { margin-right: -4px; }
   .footer-links { gap: 8px 14px; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {

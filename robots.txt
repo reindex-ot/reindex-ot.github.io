@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reindex-ot.github.io/sitemap.xml

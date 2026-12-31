@@ -16,12 +16,12 @@ Fastboot ROMなどの使用に関しては完全に自己責任となります�
 
 <p class="eyebrow">NOTES</p>
 
-##### eSTK.meを買ってみませんか?
+### eSTK.meを買ってみませんか?
 docomoのEIDに対応した物理eSIM、「eSTK.me」を買ってみませんか?<br>
 [こちら](https://store.estk.me/?code=reindex)のリンクからeSTK.meを購入時にクーポンコード **reindex** を入力でお得な値段になりますよ?<br>
 商品についての説明は[noteの記事](https://note.com/reindex/n/ne197016f3e17)をご確認ください。<br>
 
-<iframe title="SoundCloudプレーヤー" loading="lazy" height="120" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1840898214&color=%239699e6&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+<iframe title="SoundCloudプレーヤー" loading="lazy" height="120" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1840898214&color=%239699e6&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
 **さて、あなたのデバイスに魔法をかけますよ。**
 
 <div id="my-banner"></div>

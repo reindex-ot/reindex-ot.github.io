@@ -4,9 +4,9 @@ title: HiBy
 permalink: /hiby/
 ---
 
-### ■ HiBy Digital M300
-##### HiBy Digital M300 boot.img Files (GoogleDrive)
-###### Magisk patched boot included
+## ■ HiBy Digital M300
+### HiBy Digital M300 boot.img Files (GoogleDrive)
+<h4 id="magisk-patched-boot-included" class="heading-note">Magisk patched boot included</h4>
 - [1.00_20230927-2114](https://drive.google.com/uc?export=download&id=1hMVh6t5YuFux8K-TjQ0ZNvq1IBNvKAXP)
 - [1.20_20231212-1639](https://drive.google.com/uc?export=download&id=1F8yCYfIyMxLe55Fdqko0dY2klgCRefiY)
 - [1.30_20240126-1851](https://drive.google.com/uc?export=download&id=1L0QurUo5cP5Z8luGYCnFNgXG9fcKCxJ3)
@@ -16,9 +16,9 @@ permalink: /hiby/
 - [1.60_20241130-1654](https://drive.google.com/uc?export=download&id=15DR7qi1iPGV5Tds1dBINyATULX_e7PdQ)
 
 
-##### HiBy Digital M300 Fastboot ROM (GoogleDrive)
-###### 注意: v1.00の環境は「fastboot reboot fastboot」を実行してfastbootdにしてください。
-###### Note: v1.00 environments, run "fastboot reboot fastboot" to fastbootd.
+### HiBy Digital M300 Fastboot ROM (GoogleDrive)
+<h4 id="注意-v100の環境はfastboot-reboot-fastbootを実行してfastbootdにしてください" class="heading-note">注意: v1.00の環境は「fastboot reboot fastboot」を実行してfastbootdにしてください。</h4>
+<h4 id="note-v100-environments-run-fastboot-reboot-fastboot-to-fastbootd" class="heading-note">Note: v1.00 environments, run "fastboot reboot fastboot" to fastbootd.</h4>
 - [1.00_20230927-2114](https://drive.google.com/uc?export=download&id=1Aywc2RWcB8_gExvD0p1k7vDU7cNWznSa)
 - [1.20_20231212-1639](https://drive.google.com/uc?export=download&id=1dQoBf22J6XoeNBTU2W-FwVXvG340nzqW)
 - [1.30_20240126-1851](https://drive.google.com/uc?export=download&id=1fgp74rAQTD4oubPlEfxVQf_P3cNWpj9E)
@@ -28,7 +28,7 @@ permalink: /hiby/
 - [1.60_20241130-1654](https://drive.google.com/uc?export=download&id=1JI_6MPiR7zeBhYTWlmK1MHlFWf6IB0xE)
 
 
-##### HiBy Digital M300 Local OTA Files (GoogleDrive)
+### HiBy Digital M300 Local OTA Files (GoogleDrive)
 - [1.10](https://drive.google.com/uc?export=download&id=1K2TFEQVvL2AYovUH5aj2cO8QOzDGXq9-)
 - [1.20](https://drive.google.com/uc?export=download&id=1YQjNFeUM9VoIgHynsGlRG22e0iM4ZAVd)
 - [1.30 (Full)](https://drive.google.com/uc?export=download&id=1MBnpt6aZpCjMyTn3JwLLACY74Y3VyU7Q)
@@ -38,9 +38,9 @@ permalink: /hiby/
 - [1.60 (v1.50→v1.60)](https://drive.google.com/uc?export=download&id=1xgTKQnetSamUJHQxxDOM1h_sYqkhX1Oq)
 
 
-##### HiBy Digital M300 blobs
+### HiBy Digital M300 blobs
 - [GitGud Repo](https://gitgud.io/okbuddygsi-dumps/hibydigital/M300)
 
 
-##### HiBy Digital M300 Device tree
+### HiBy Digital M300 Device tree
 - [GitHub Repo](https://github.com/twrpdtgen/android_device_hiby_M300)

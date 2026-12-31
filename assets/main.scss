@@ -391,10 +391,10 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .footer-links a {
   display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
   color: var(--text); text-decoration: none; font-family: var(--font-logo);
-  font-size: calc(12px * var(--scale));
+  font-size: calc(12px * var(--scale)); line-height: 1;
 }
 .footer-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
-.footer-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.footer-icon { width: 18px; height: 18px; flex: none; line-height: 0; transform: translateY(1px); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .footer-icon svg { width: 18px; height: 18px; display: block; }
 .footer-icon path { fill: currentColor !important; }
 

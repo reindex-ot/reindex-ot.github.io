@@ -50,6 +50,10 @@
     all("[data-color-button]").forEach(function (button) {
       button.setAttribute("aria-label", "アクセントカラー: " + label + "。色を選ぶ");
     });
+    /* Random選択中は、ヘッダーのドットもリスト内のRandomと同じ複数色にする */
+    all(".color-dot").forEach(function (dot) {
+      dot.classList.toggle("swatch-random", mode === "random");
+    });
     all("[data-accent-option]").forEach(function (button) {
       var option = button.getAttribute("data-accent-option");
       button.setAttribute("aria-pressed", String(option === mode));

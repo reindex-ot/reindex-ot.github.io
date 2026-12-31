@@ -531,8 +531,8 @@
     }
     function updateToTop() {
       var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      var threshold = Math.min(480, Math.max(240, maxScroll * 0.6));
-      toTop.hidden = maxScroll <= 240 || window.scrollY < threshold;
+      var threshold = Math.min(240, Math.max(48, maxScroll * 0.35));
+      toTop.hidden = maxScroll <= 48 || window.scrollY < threshold;
       var footer = document.querySelector(".site-footer");
       if (!toTop.hidden) {
         var overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;

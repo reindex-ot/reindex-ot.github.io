@@ -354,7 +354,6 @@
     var firstImage = prose.querySelector("img");
     if (firstImage && /vivlos|stillinlove|copanorickey/.test(firstImage.getAttribute("src") || "")) {
       firstImage.classList.add("header-image");
-      firstImage.removeAttribute("width");
       firstImage.setAttribute("fetchpriority", "high");
     }
     all(".prose img").forEach(function (img, index) {

@@ -3,7 +3,7 @@ layout: page
 title: About
 permalink: /about/
 ---
-<img src="https://reindex-ot.github.io/img/copanorickey.webp" alt="コパノリッキー" fetchpriority ="high" width="100%">
+<img class="header-image" src="https://reindex-ot.github.io/img/copanorickey.webp" alt="コパノリッキー" width="1500" height="500" fetchpriority="high" decoding="async">
 
 ##### Name:
 Re*Index.(ot_inc)

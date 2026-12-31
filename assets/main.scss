@@ -151,7 +151,12 @@ a:focus-visible { text-decoration-thickness: 3px; text-underline-offset: .22em; 
 }
 html[data-page-hidden="true"] .ast, html[data-page-hidden="true"] .ast-svg { animation-play-state: paused; }
 .header-actions { display: flex; align-items: center; margin-right: -12px; }
-.controls { display: flex; align-items: center; }
+.controls {
+  display: flex; align-items: center;
+  padding: 2px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface);
+}
+.controls .icon-button { border-radius: 999px; }
 .icon-button {
   width: 44px; height: 44px; min-width: 44px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -400,7 +405,7 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
 .site-footer { flex: none; border-top: 1px solid var(--line); padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); }
 .footer-inner { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: relative; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
-.controls-footer { margin-right: -12px; }
+.controls-footer { margin-right: 0; }
 .controls-footer .icon-button { width: 44px; min-width: 44px; height: 44px; }
 .footer-inner .color-menu-footer { top: auto; bottom: calc(100% + 8px); }
 .footer-logo { font-size: 22px; }
@@ -501,7 +506,6 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
   .site-logo { font-size: clamp(18px, 5.6vw, 22px); }
   .icon-button { width: 40px; min-width: 40px; }
   .header-actions { margin-right: -10px; }
-  .controls-footer { margin-right: -10px; }
   .footer-links { gap: 8px 14px; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {

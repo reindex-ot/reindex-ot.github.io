@@ -15,7 +15,7 @@
   --axis-width: 42rem;
   --to-top-scale: 1;
   /* B1: body Murecho / headings IBM Plex Sans JP / labels Inter / mono JetBrains Mono.
-     Site title keeps LINE Seed JP. All OFL-1.1, served via Fontsource CDN. */
+     Site title, navigation and footer keep LINE Seed JP. All OFL-1.1, served via Fontsource CDN. */
   --font-body: "Murecho", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --font-heading: "IBM Plex Sans JP", "Murecho", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --font-label: "Inter", "Murecho", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -170,8 +170,9 @@ html[data-size="large"] .size-a { font-size: 21px; }
 .menu-button[aria-expanded="true"] .menu-lines span:nth-child(2) { opacity: 0; }
 .menu-button[aria-expanded="true"] .menu-lines span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* Navigation */
+/* Navigation: LINE Seed JP, same as the site title and footer */
 .site-nav {
+  font-family: var(--font-logo);
   display: none; position: absolute; left: 0; right: 0; top: calc(100% + 12px); z-index: 45;
   max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
   padding: 8px 16px; background: var(--bg);
@@ -182,7 +183,7 @@ html[data-size="large"] .size-a { font-size: 21px; }
 .site-nav.is-open { display: block; }
 .nav-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 0; }
 .nav-group {
-  grid-column: 1 / -1; color: var(--accent); font-family: var(--font-label); font-weight: 700;
+  grid-column: 1 / -1; color: var(--accent); font-family: var(--font-logo); font-weight: 700;
   font-size: calc(14px * var(--scale)); margin: 16px 0 4px;
 }
 .nav-group:first-child { margin-top: 4px; }

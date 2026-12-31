@@ -14,8 +14,13 @@
   --scale: 1;
   --axis-width: 42rem;
   --to-top-scale: 1;
-  --font-body: "LINE Seed JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* B1: body Murecho / headings IBM Plex Sans JP / labels Inter / mono JetBrains Mono.
+     Site title keeps LINE Seed JP. All OFL-1.1, served via Fontsource CDN. */
+  --font-body: "Murecho", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-heading: "IBM Plex Sans JP", "Murecho", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-label: "Inter", "Murecho", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-logo: "LINE Seed JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 html[data-theme="dark"] {
   --bg: #171918;
@@ -86,7 +91,7 @@ a:focus-visible { text-decoration-thickness: 3px; text-underline-offset: .22em; 
 }
 .skip-link:focus-visible { top: 12px; }
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: calc(12px * var(--scale));
   font-weight: 500;
   letter-spacing: .14em;
@@ -100,6 +105,7 @@ a:focus-visible { text-decoration-thickness: 3px; text-underline-offset: .22em; 
 .header-inner { width: min(var(--axis-width), calc(100% - 32px)); margin-inline: auto; position: relative; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .site-logo {
+  font-family: var(--font-logo);
   color: var(--text); text-decoration: none; font-weight: 700;
   font-size: 22px; line-height: 1.2; letter-spacing: .01em; white-space: nowrap;
   display: inline-flex; align-items: center; min-height: 44px;
@@ -172,7 +178,7 @@ html[data-size="large"] .size-a { font-size: 21px; }
 .site-nav.is-open { display: block; }
 .nav-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 0; }
 .nav-group {
-  grid-column: 1 / -1; color: var(--accent); font-weight: 700;
+  grid-column: 1 / -1; color: var(--accent); font-family: var(--font-label); font-weight: 700;
   font-size: calc(14px * var(--scale)); margin: 16px 0 4px;
 }
 .nav-group:first-child { margin-top: 4px; }
@@ -196,7 +202,7 @@ html[data-size="large"] .size-a { font-size: 21px; }
 .color-option {
   width: 100%; min-height: 44px; padding: 6px 8px; border-radius: 8px;
   display: flex; align-items: center; gap: 10px; text-align: left;
-  font-family: var(--font-mono); font-size: calc(12px * var(--scale)); letter-spacing: .08em;
+  font-family: var(--font-label); font-size: calc(12px * var(--scale)); letter-spacing: .08em;
 }
 .color-option:hover { background: var(--surface-hover); }
 .color-swatch { width: 18px; height: 18px; border-radius: 50%; flex: none; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
@@ -221,9 +227,9 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 /* Main and prose */
 .site-main { flex: 1 0 auto; width: 100%; padding: 20px 0 72px; }
 .page-header { margin: 12px 0 28px; }
-.page-header h1 { font-size: calc(30px * var(--scale)); line-height: 1.3; margin: 0; font-weight: 700; }
+.page-header h1 { font-family: var(--font-heading); font-size: calc(30px * var(--scale)); line-height: 1.3; margin: 0; font-weight: 700; }
 .prose { overflow-wrap: break-word; line-break: strict; }
-.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6, .page-header h1 { text-wrap: balance; overflow-wrap: break-word; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6, .page-header h1 { font-family: var(--font-heading); text-wrap: balance; overflow-wrap: break-word; }
 .prose p, .prose li { text-wrap: pretty; }
 .prose a { overflow-wrap: anywhere; }
 .prose p { margin: 0 0 1.1em; }
@@ -349,7 +355,7 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .device-index a:hover { background: var(--surface-hover); }
 .device-icon { width: 26px; color: var(--accent); line-height: 0; }
 .device-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.device-name { font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.device-name { font-family: var(--font-heading); font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .device-note { min-width: 0; color: var(--muted); font-size: calc(14px * var(--scale)); line-height: 1.6; }
 .device-arrow {
   width: 20px; height: 20px; justify-self: center;

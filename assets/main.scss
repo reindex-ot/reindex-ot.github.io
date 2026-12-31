@@ -386,7 +386,8 @@ html[data-theme="dark"] .swatch-slate { background: #bcc9da; }
 .footer-links { list-style: none; display: flex; flex-wrap: nowrap; gap: 8px 24px; margin: -4px 0; padding: 0; }
 .footer-links a {
   display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
-  color: var(--text); text-decoration: none; font-size: calc(12px * var(--scale));
+  color: var(--text); text-decoration: none; font-family: var(--font-logo);
+  font-size: calc(12px * var(--scale));
 }
 .footer-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
 .footer-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

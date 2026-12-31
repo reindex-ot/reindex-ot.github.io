@@ -33,10 +33,12 @@
   --accent: #175e63;
   --accent-soft: #e3efec;
   --shadow: 0 2px 6px rgba(34, 36, 31, .14), 0 10px 24px rgba(34, 36, 31, .10);
-  /* Menu translucency: same opacity, blur and saturation in light and dark. */
-  --menu-alpha: 88%;
-  --menu-blur: 18px;
-  --menu-saturate: 1.05;
+  /* Menu translucency: same opacity, blur and saturation in light and dark.
+     76% keeps body text above 6:1 even over a pure black/white backdrop,
+     while doubling the see-through amount compared with 88%. */
+  --menu-alpha: 76%;
+  --menu-blur: 16px;
+  --menu-saturate: 1.15;
   --scale: 1;
   --axis-width: 42rem;
   --to-top-scale: 1;
@@ -57,9 +59,9 @@ html[data-theme="dark"] {
   --line: #3a3e36;
   --accent-soft: #243330;
   --shadow: 0 2px 6px rgba(0, 0, 0, .38), 0 10px 24px rgba(0, 0, 0, .30);
-  --menu-alpha: 88%;
-  --menu-blur: 18px;
-  --menu-saturate: 1.05;
+  --menu-alpha: 76%;
+  --menu-blur: 16px;
+  --menu-saturate: 1.15;
 }
 html[data-size="large"] { --scale: 1.125; }
 

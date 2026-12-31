@@ -55,8 +55,8 @@
       button.setAttribute("aria-pressed", String(option === mode));
       if (option === "random") {
         button.setAttribute("aria-label", mode === "random"
-          ? "Random（現在: " + colorNames[accent] + "）。選び直すと別の色になる"
-          : "Random。既存の10色からランダムに選ぶ");
+          ? "Random（現在: " + colorNames[accent] + "）。ページを移動するたびに別の色になる"
+          : "Random。既存の10色からランダムに選び、ページを移動するたびに別の色になる");
       }
     });
   }
@@ -88,6 +88,15 @@
     });
   });
   syncTheme(); syncAccent(); syncSize();
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted || root.getAttribute("data-accent-mode") !== "random") return;
+    var current = root.getAttribute("data-accent");
+    var choices = accentColors.filter(function (color) { return color !== current; });
+    var accent = choices[Math.floor(Math.random() * choices.length)];
+    root.setAttribute("data-accent", accent);
+    store("reindex-accent-random", accent);
+    syncAccent();
+  });
   document.addEventListener("visibilitychange", function () {
     root.setAttribute("data-page-hidden", String(document.hidden));
   });

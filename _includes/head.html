@@ -35,10 +35,9 @@
       var accents = ["purple", "teal", "blue", "bordeaux", "olive", "indigo", "green", "amber", "plum", "slate"];
       var accentMode = accent;
       if (accent === "random") {
-        if (accents.indexOf(randomAccent) === -1) {
-          randomAccent = accents[Math.floor(Math.random() * accents.length)];
-          try { localStorage.setItem("reindex-accent-random", randomAccent); } catch (e) {}
-        }
+        var choices = accents.filter(function (color) { return color !== randomAccent; });
+        randomAccent = choices[Math.floor(Math.random() * choices.length)];
+        try { localStorage.setItem("reindex-accent-random", randomAccent); } catch (e) {}
         accent = randomAccent;
       } else if (accents.indexOf(accent) === -1) {
         accent = "teal";

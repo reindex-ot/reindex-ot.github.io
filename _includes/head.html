@@ -21,10 +21,11 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var theme = null, accent = null, size = null;
+      var theme = null, accent = null, randomAccent = null, size = null;
       try {
         theme = localStorage.getItem("reindex-theme");
         accent = localStorage.getItem("reindex-accent");
+        randomAccent = localStorage.getItem("reindex-accent-random");
         size = localStorage.getItem("reindex-size");
       } catch (e) {}
       if (theme !== "light" && theme !== "dark" && theme !== "auto") theme = "auto";
@@ -32,10 +33,21 @@
         ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
         : theme;
       var accents = ["purple", "teal", "blue", "bordeaux", "olive", "indigo", "green", "amber", "plum", "slate"];
-      if (accents.indexOf(accent) === -1) accent = "teal";
+      var accentMode = accent;
+      if (accent === "random") {
+        if (accents.indexOf(randomAccent) === -1) {
+          randomAccent = accents[Math.floor(Math.random() * accents.length)];
+          try { localStorage.setItem("reindex-accent-random", randomAccent); } catch (e) {}
+        }
+        accent = randomAccent;
+      } else if (accents.indexOf(accent) === -1) {
+        accent = "teal";
+        accentMode = accent;
+      }
       root.setAttribute("data-theme", resolved);
       root.setAttribute("data-theme-mode", theme);
       root.setAttribute("data-accent", accent);
+      root.setAttribute("data-accent-mode", accentMode);
       root.setAttribute("data-size", size === "large" ? "large" : "standard");
     })();
   </script>

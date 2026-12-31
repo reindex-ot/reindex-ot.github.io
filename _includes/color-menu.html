@@ -1,0 +1,14 @@
+<div class="color-menu{% if include.place == 'footer' %} color-menu-footer{% endif %}" id="{% if include.place == 'footer' %}color-menu-footer{% else %}color-menu{% endif %}" hidden>
+  <p class="eyebrow" id="{% if include.place == 'footer' %}color-menu-footer-label{% else %}color-menu-label{% endif %}">COLOR</p>
+  <ul class="color-list" aria-labelledby="{% if include.place == 'footer' %}color-menu-footer-label{% else %}color-menu-label{% endif %}">
+    {% assign colors = "Purple:purple,Teal:teal,Blue:blue,Bordeaux:bordeaux,Olive:olive,Indigo:indigo,Green:green,Amber:amber,Plum:plum,Slate:slate,Random:random" | split: "," %}
+    {% for color in colors %}
+      {% assign parts = color | split: ":" %}
+      <li><button type="button" class="color-option" data-accent-option="{{ parts[1] }}" aria-pressed="false">
+        <span class="color-swatch swatch-{{ parts[1] }}" aria-hidden="true"></span>
+        <span>{{ parts[0] }}</span>
+        <span class="color-check" aria-hidden="true">✓</span>
+      </button></li>
+    {% endfor %}
+  </ul>
+</div>

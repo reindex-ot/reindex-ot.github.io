@@ -15,6 +15,9 @@
     try { localStorage.removeItem(key); } catch (e) {}
   }
   function all(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
+  function placeSuffix(button) {
+    return button.closest(".controls-footer") ? "（フッター）" : "（ヘッダー）";
+  }
 
   /* Theme, accent color, text size */
   var themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
@@ -35,7 +38,7 @@
     };
     all("[data-theme-button]").forEach(function (button) {
       button.removeAttribute("aria-pressed");
-      button.setAttribute("aria-label", labels[mode]);
+      button.setAttribute("aria-label", labels[mode] + placeSuffix(button));
     });
   }
   function onSystemThemeChange() {
@@ -48,7 +51,7 @@
     var mode = root.getAttribute("data-accent-mode") || accent;
     var label = mode === "random" ? "Random（現在: " + colorNames[accent] + "）" : colorNames[accent];
     all("[data-color-button]").forEach(function (button) {
-      button.setAttribute("aria-label", "アクセントカラー: " + label + "。色を選ぶ");
+      button.setAttribute("aria-label", "アクセントカラー: " + label + "。色を選ぶ" + placeSuffix(button));
     });
     /* Random選択中は、ヘッダーのドットもリスト内のRandomと同じ複数色にする */
     all(".color-dot").forEach(function (dot) {
@@ -68,9 +71,9 @@
     var large = root.getAttribute("data-size") === "large";
     all("[data-size-button]").forEach(function (button) {
       button.setAttribute("aria-pressed", String(large));
-      button.setAttribute("aria-label", large
+      button.setAttribute("aria-label", (large
         ? "文字サイズ: 大きい。標準の文字に切り替える"
-        : "文字サイズ: 標準。大きい文字に切り替える");
+        : "文字サイズ: 標準。大きい文字に切り替える") + placeSuffix(button));
     });
   }
   all("[data-theme-button]").forEach(function (button) {
@@ -88,7 +91,6 @@
       root.setAttribute("data-size", next);
       store("reindex-size", next);
       syncSize();
-      syncAxis();
     });
   });
   function shuffleAccent() {
@@ -130,22 +132,33 @@
 
   /* Color menu */
   var closeDevicesMenu = function () {};
-  var colorMenu = document.getElementById("color-menu");
+  var colorMenus = all(".color-menu");
   var colorReturnFocus = null;
+  function colorMenuFor(button) {
+    var id = button.getAttribute("aria-controls");
+    return (id && document.getElementById(id)) || colorMenus[0] || null;
+  }
+  function openColorMenu() {
+    return colorMenus.filter(function (menu) { return !menu.hidden; })[0] || null;
+  }
   function closeColorMenu(restoreFocus) {
-    if (!colorMenu || colorMenu.hidden) return;
-    colorMenu.hidden = true;
+    if (!openColorMenu()) return;
+    colorMenus.forEach(function (menu) { menu.hidden = true; });
     all("[data-color-button]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
     if (restoreFocus && colorReturnFocus) colorReturnFocus.focus();
   }
   all("[data-color-button]").forEach(function (button) {
     button.addEventListener("click", function () {
+      var colorMenu = colorMenuFor(button);
+      if (!colorMenu) return;
       if (!colorMenu.hidden) { closeColorMenu(true); return; }
       closeMenu(false);
       closeDevicesMenu();
       colorReturnFocus = button;
-      colorMenu.hidden = false;
-      all("[data-color-button]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+      colorMenus.forEach(function (menu) { menu.hidden = menu !== colorMenu; });
+      all("[data-color-button]").forEach(function (b) {
+        b.setAttribute("aria-expanded", String(b === button));
+      });
       var current = colorMenu.querySelector('[aria-pressed="true"]');
       if (current) current.focus();
     });
@@ -170,8 +183,9 @@
     });
   });
   document.addEventListener("click", function (event) {
-    if (colorMenu && !colorMenu.hidden &&
-        !colorMenu.contains(event.target) &&
+    var openMenu = openColorMenu();
+    if (openMenu &&
+        !openMenu.contains(event.target) &&
         !event.target.closest("[data-color-button]")) {
       closeColorMenu(false);
     }

@@ -1,6 +1,9 @@
 <footer class="site-footer">
   <div class="axis footer-inner">
-    <a class="site-logo footer-logo" href="{{ '/' | relative_url }}">{% include logo.html %}</a>
+    <div class="footer-row">
+      <a class="site-logo footer-logo" href="{{ '/' | relative_url }}">{% include logo.html %}</a>
+      {% include controls.html place="footer" %}
+    </div>
     <ul class="footer-links">
       <li>
         <a href="https://github.com/reindex-ot">
@@ -13,5 +16,6 @@
         </a>
       </li>
     </ul>
+    {% include color-menu.html place="footer" %}
   </div>
 </footer>

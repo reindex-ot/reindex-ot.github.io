@@ -518,7 +518,7 @@ html:not([data-theme="dark"]) .header-actions .icon-button::selection { backgrou
   html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link::selection { background: #42473f; color: #e9e7df; }
   html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link:hover,
   html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link[aria-current="page"],
-  html:not([data-theme="dark"]) .site-nav .nav-devices-button.is-current { color: var(--to-top-accent); }
+  html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-devices-button.is-current { color: var(--to-top-accent); text-decoration-color: var(--to-top-accent); }
   html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link:focus-visible { background: #454a42; box-shadow: inset 0 -3px 0 var(--to-top-accent); }
 }
 

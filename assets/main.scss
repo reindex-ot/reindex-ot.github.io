@@ -383,7 +383,10 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
   background: var(--surface); color: var(--accent);
   display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
 }
-.video-play svg { width: 24px; height: 24px; fill: currentColor; margin-left: 1px; }
+.video-play svg { width: 28px; height: 28px; fill: currentColor; margin-left: 1px; }
+/* Light theme: same dark gray #343832 as the footer, with the light
+   accent variant for the triangle (5.77:1 or more, as on the footer). */
+html:not([data-theme="dark"]) .video-play { background: #343832; color: var(--to-top-accent); }
 /* Coupon code sits in the sentence: no box, just mono text and a small copy link. */
 .coupon-copy {
   display: inline; margin: 0 .12em; white-space: nowrap;

@@ -533,8 +533,8 @@ html:not([data-theme="dark"]) .header-actions .icon-button::selection { backgrou
 .to-top {
   position: fixed; right: max(22px, env(safe-area-inset-right));
   bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
-  width: calc(60px * var(--to-top-scale)); height: calc(76px * var(--to-top-scale));
-  min-width: 60px; min-height: 76px; padding: 8px 0 6px;
+  width: calc(56px * var(--to-top-scale)); height: calc(56px * var(--to-top-scale));
+  min-width: 56px; min-height: 56px; padding: 6px 0 5px;
   display: flex; flex-direction: column; gap: 1px; align-items: center; justify-content: center;
   background: #343832; color: var(--to-top-accent);
   -webkit-backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate)); backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate));

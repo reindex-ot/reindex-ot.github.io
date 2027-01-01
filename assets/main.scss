@@ -544,7 +544,7 @@ html[data-theme="dark"] .to-top { background: #1e201e; border-color: #3a3e36; }
 .to-top[hidden] { display: none; }
 .to-top:focus-visible { box-shadow: var(--shadow), inset 0 -3px 0 var(--to-top-accent); }
 .to-top svg { width: calc(20px * var(--to-top-scale)); height: calc(20px * var(--to-top-scale)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.to-top-label { font-family: var(--font-mono); font-size: calc(12px * var(--to-top-scale)); font-weight: 500; letter-spacing: .08em; line-height: 1.2; }
+.to-top-label { font-family: var(--font-logo); font-size: calc(12px * var(--to-top-scale)); font-weight: 500; letter-spacing: .08em; line-height: 1.2; }
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 55;
   margin: 0; padding: 10px 16px; border-radius: 8px;

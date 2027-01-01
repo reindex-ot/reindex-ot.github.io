@@ -560,7 +560,7 @@ html[data-theme="dark"] .to-top { background: #1e201e; border-color: #3a3e36; }
 /* Desktop */
 @media (min-width: 861px) {
   :root { --axis-width: 52.5rem; }
-  .site-header { padding: 20px 0 16px; }
+  .site-header { padding: 20px 0 8px; }
   .header-inner { width: min(var(--axis-width), calc(100% - 32px)); }
   .site-logo { font-size: 26px; }
   .footer-logo { font-size: 22px; }
@@ -568,7 +568,7 @@ html[data-theme="dark"] .to-top { background: #1e201e; border-color: #3a3e36; }
   .menu-button { display: none !important; }
   .site-nav, .site-nav.is-open {
     position: static; display: flex; align-items: center; justify-content: flex-start; gap: 4px;
-    max-height: none; overflow: visible; padding: 10px 0 4px;
+    max-height: none; overflow: visible; padding: 8px 0 0;
     background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
     border: 0; border-radius: 0; box-shadow: none;
   }
@@ -576,6 +576,7 @@ html[data-theme="dark"] .to-top { background: #1e201e; border-color: #3a3e36; }
   .nav-list > li:first-child .nav-link { padding-left: 0; }
   .nav-group, .nav-device-mobile { display: none !important; }
   .nav-link { padding: 0 7px; font-size: 14px; white-space: nowrap; }
+  .site-nav > .nav-list > li > .nav-link { min-height: 36px; }
   .nav-devices { display: block !important; position: relative; }
   .nav-devices-button {
     appearance: none; background: none; border: 0; cursor: pointer;

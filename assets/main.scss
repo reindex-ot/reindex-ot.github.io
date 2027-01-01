@@ -42,6 +42,7 @@
   --scale: 1;
   --axis-width: 42rem;
   --to-top-scale: 1;
+  --to-top-accent: #8fc7c9;
   /* B1: body Murecho / headings IBM Plex Sans JP / labels Inter / mono JetBrains Mono.
      Site title, navigation and footer keep LINE Seed JP. All OFL-1.1, served via Fontsource CDN. */
   --font-body: "Murecho", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -86,6 +87,18 @@ html[data-theme="dark"][data-accent="green"] { --accent: #9bd3ac; }
 html[data-theme="dark"][data-accent="amber"] { --accent: #ecc887; }
 html[data-theme="dark"][data-accent="plum"] { --accent: #e7afd2; }
 html[data-theme="dark"][data-accent="slate"] { --accent: #bcc9da; }
+/* Back-to-top button keeps the dark surface in both themes, so its accent
+   always uses the dark palette above (7.9:1 or more on #1e201e). */
+html[data-accent="purple"] { --to-top-accent: #c9a6ec; }
+html[data-accent="teal"] { --to-top-accent: #8fc7c9; }
+html[data-accent="blue"] { --to-top-accent: #9dbfe9; }
+html[data-accent="bordeaux"] { --to-top-accent: #e5aab4; }
+html[data-accent="olive"] { --to-top-accent: #bccf92; }
+html[data-accent="indigo"] { --to-top-accent: #b0b9ef; }
+html[data-accent="green"] { --to-top-accent: #9bd3ac; }
+html[data-accent="amber"] { --to-top-accent: #ecc887; }
+html[data-accent="plum"] { --to-top-accent: #e7afd2; }
+html[data-accent="slate"] { --to-top-accent: #bcc9da; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -461,12 +474,13 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
   width: calc(60px * var(--to-top-scale)); height: calc(76px * var(--to-top-scale));
   min-width: 60px; min-height: 76px; padding: 8px 0 6px;
   display: flex; flex-direction: column; gap: 1px; align-items: center; justify-content: center;
-  background: var(--surface); color: var(--accent);
-  border: 1px solid var(--line); border-radius: 8px;
+  background: #1e201e; color: var(--to-top-accent);
+  border: 1px solid #3a3e36; border-radius: 8px;
   box-shadow: 0 1px 3px rgba(34, 36, 31, .12), 0 4px 12px rgba(34, 36, 31, .08);
 }
 html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .22); }
 .to-top[hidden] { display: none; }
+.to-top:focus-visible { box-shadow: inset 0 -3px 0 var(--to-top-accent); }
 .to-top svg { width: calc(20px * var(--to-top-scale)); height: calc(20px * var(--to-top-scale)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .to-top-label { font-family: var(--font-mono); font-size: calc(12px * var(--to-top-scale)); font-weight: 500; letter-spacing: .08em; line-height: 1.2; }
 .toast {

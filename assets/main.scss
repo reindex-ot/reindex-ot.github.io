@@ -454,7 +454,7 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .controls-footer { margin-right: -6px; }
 .controls-footer .icon-button { width: 44px; min-width: 44px; height: 44px; }
-.footer-inner .color-menu-footer { top: auto; bottom: calc(100% + 8px); }
+.footer-inner .color-menu-footer { top: auto; bottom: calc(100% + 8px); color: var(--text); }
 .footer-logo { font-size: 22px; }
 .footer-links { list-style: none; display: flex; flex-wrap: nowrap; gap: 8px 24px; margin: -4px 0; padding: 0; }
 .footer-links a {
@@ -466,6 +466,28 @@ html[data-theme="dark"] .swatch-random, html[data-theme="dark"][data-accent-mode
 .footer-icon { width: 18px; height: 18px; flex: none; line-height: 0; transform: translateY(1px); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .footer-icon svg { width: 18px; height: 18px; display: block; }
 .footer-icon path { fill: currentColor !important; }
+/* Light theme footer: dark gray #343832, visibly lighter than the dark
+   theme background #171918 and surface #1e201e, so the two do not merge.
+   Text #e9e7df is 9.65:1 on it; the dark-palette accents (shared with the
+   back-to-top button via --to-top-accent) are 5.77:1 to 7.50:1. The dark
+   theme footer is unchanged, and the footer color menu keeps its own
+   light surface and dark text. */
+html:not([data-theme="dark"]) .site-footer { background: #343832; border-top-color: #343832; color: #e9e7df; }
+html:not([data-theme="dark"]) .footer-logo,
+html:not([data-theme="dark"]) .footer-links a,
+html:not([data-theme="dark"]) .controls-footer .icon-button { color: #e9e7df; }
+html:not([data-theme="dark"]) .footer-logo .ast,
+html:not([data-theme="dark"]) .footer-logo .logo-dot { color: var(--to-top-accent); }
+html:not([data-theme="dark"]) .footer-links a:hover { color: var(--to-top-accent); }
+html:not([data-theme="dark"]) .controls-footer .icon-button:hover,
+html:not([data-theme="dark"]) .controls-footer .icon-button:focus-visible { background: #454a42; }
+html:not([data-theme="dark"]) .footer-logo:focus-visible,
+html:not([data-theme="dark"]) .footer-links a:focus-visible,
+html:not([data-theme="dark"]) .controls-footer .icon-button:focus-visible { box-shadow: inset 0 -3px 0 var(--to-top-accent); }
+html:not([data-theme="dark"]) .controls-footer .color-dot { background: var(--to-top-accent); border-color: #343832; box-shadow: 0 0 0 1px #8a8f83; }
+html:not([data-theme="dark"])[data-accent-mode="random"] .controls-footer .color-dot { background: conic-gradient(#c9a6ec 0 20%, #8fc7c9 20% 40%, #9dbfe9 40% 60%, #ecc887 60% 80%, #e7afd2 80% 100%); }
+html:not([data-theme="dark"]) .footer-logo::selection,
+html:not([data-theme="dark"]) .footer-links a::selection { background: #454a42; color: #e9e7df; }
 
 /* Back to top and toast */
 .to-top {

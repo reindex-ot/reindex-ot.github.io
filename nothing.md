@@ -6,8 +6,8 @@ permalink: /nothing/
 
 ## ■ How to use (Fastboot ROM)
 <div class="video-container">
-<iframe width="560" height="315" src="https://www.youtube.com/embed/x9vmZL6DLJk?si=cC450KSKrAI0ZgZA" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div><br>
+<iframe title="YouTube動画" loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/x9vmZL6DLJk?si=cC450KSKrAI0ZgZA" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
 
 ⚠ Please use "fastboot flashing unlock" or "fastbootd (fastboot reboot fastboot)" to perform Flash.<br>
 If you don't do that, you'll get bricked. Okay?

@@ -609,6 +609,8 @@ html[data-theme="dark"] .to-top { background: #1e201e; border-color: #3a3e36; }
   .color-menu { top: 56px; }
   .to-top { right: max(30px, env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); }
   .site-footer { padding-top: 18px; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .footer-links a { font-size: calc(14px * var(--scale)); }
+  .footer-icon, .footer-icon svg { width: 20px; height: 20px; }
 }
 @media (max-width: 340px) {
   .header-row, .footer-row { gap: 8px; }

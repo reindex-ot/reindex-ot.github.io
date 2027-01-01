@@ -245,29 +245,7 @@
     }
     closeDevicesMenu = function () { setDevices(false); };
     devicesButton.addEventListener("click", function () {
-      var open = devicesMenu.hidden;
-      if (open) devicesMenu.removeAttribute("data-closed");
-      else devicesMenu.setAttribute("data-closed", "true");
-      setDevices(open);
-    });
-    function hoverDevices() {
-      if (window.matchMedia("(min-width: 861px)").matches &&
-          window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        devicesMenu.removeAttribute("data-closed");
-        setDevices(true);
-      }
-    }
-    function leaveDevices() {
-      devicesMenu.removeAttribute("data-closed");
-      setDevices(false);
-    }
-    devicesItem.addEventListener("mouseenter", hoverDevices);
-    devicesItem.addEventListener("pointerenter", function (event) {
-      if (event.pointerType === "mouse") hoverDevices();
-    });
-    devicesItem.addEventListener("mouseleave", leaveDevices);
-    devicesItem.addEventListener("pointerleave", function (event) {
-      if (event.pointerType === "mouse") leaveDevices();
+      setDevices(devicesMenu.hidden);
     });
     devicesItem.addEventListener("focusout", function (event) {
       if (!devicesItem.contains(event.relatedTarget)) setDevices(false);
@@ -277,7 +255,6 @@
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !devicesMenu.hidden) {
-        devicesMenu.setAttribute("data-closed", "true");
         setDevices(false);
         devicesButton.focus();
       }

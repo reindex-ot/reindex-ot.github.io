@@ -87,8 +87,9 @@ html[data-theme="dark"][data-accent="green"] { --accent: #9bd3ac; }
 html[data-theme="dark"][data-accent="amber"] { --accent: #ecc887; }
 html[data-theme="dark"][data-accent="plum"] { --accent: #e7afd2; }
 html[data-theme="dark"][data-accent="slate"] { --accent: #bcc9da; }
-/* Back-to-top button keeps the dark surface in both themes, so its accent
-   always uses the dark palette above (7.9:1 or more on #1e201e). */
+/* Header, footer and back-to-top button use a dark surface in the light
+   theme too, so their accent always uses the dark palette above
+   (5.77:1 or more on #343832). */
 html[data-accent="purple"] { --to-top-accent: #c9a6ec; }
 html[data-accent="teal"] { --to-top-accent: #8fc7c9; }
 html[data-accent="blue"] { --to-top-accent: #9dbfe9; }
@@ -489,6 +490,34 @@ html:not([data-theme="dark"])[data-accent-mode="random"] .controls-footer .color
 html:not([data-theme="dark"]) .footer-logo::selection,
 html:not([data-theme="dark"]) .footer-links a::selection { background: #454a42; color: #e9e7df; }
 
+/* Light theme header: same dark gray #343832 as the footer and the
+   back-to-top button. Text #e9e7df is 9.65:1 on it; the dark-palette
+   accents are 5.77:1 to 7.50:1. The mobile menu and the color menu keep
+   their own light surface and dark text, like the footer color menu.
+   The dark theme header is unchanged. */
+html:not([data-theme="dark"]) .site-header { background: #343832; color: #e9e7df; }
+html:not([data-theme="dark"]) .site-header .site-logo,
+html:not([data-theme="dark"]) .header-actions .icon-button { color: #e9e7df; }
+html:not([data-theme="dark"]) .site-header .ast,
+html:not([data-theme="dark"]) .site-header .logo-dot { color: var(--to-top-accent); }
+html:not([data-theme="dark"]) .header-actions .icon-button:hover,
+html:not([data-theme="dark"]) .header-actions .icon-button:focus-visible { background: #454a42; }
+html:not([data-theme="dark"]) .site-header .site-logo:focus-visible,
+html:not([data-theme="dark"]) .header-actions .icon-button:focus-visible { box-shadow: inset 0 -3px 0 var(--to-top-accent); }
+html:not([data-theme="dark"]) .header-actions .color-dot { background: var(--to-top-accent); border-color: #343832; box-shadow: 0 0 0 1px #8a8f83; }
+html:not([data-theme="dark"])[data-accent-mode="random"] .header-actions .color-dot { background: conic-gradient(#c9a6ec 0 20%, #8fc7c9 20% 40%, #9dbfe9 40% 60%, #ecc887 60% 80%, #e7afd2 80% 100%); }
+html:not([data-theme="dark"]) .menu-lines span { background: var(--to-top-accent); }
+html:not([data-theme="dark"]) .site-header .site-nav,
+html:not([data-theme="dark"]) .site-header .color-menu { color: var(--text); }
+html:not([data-theme="dark"]) .site-header .site-logo::selection { background: #454a42; color: #e9e7df; }
+@media (min-width: 861px) {
+  html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link { color: #e9e7df; }
+  html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link:hover,
+  html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link[aria-current="page"],
+  html:not([data-theme="dark"]) .site-nav .nav-devices-button.is-current { color: var(--to-top-accent); }
+  html:not([data-theme="dark"]) .site-nav > .nav-list > li > .nav-link:focus-visible { background: #454a42; box-shadow: inset 0 -3px 0 var(--to-top-accent); }
+}
+
 /* Back to top and toast */
 .to-top {
   position: fixed; right: max(22px, env(safe-area-inset-right));
@@ -496,13 +525,20 @@ html:not([data-theme="dark"]) .footer-links a::selection { background: #454a42; 
   width: calc(60px * var(--to-top-scale)); height: calc(76px * var(--to-top-scale));
   min-width: 60px; min-height: 76px; padding: 8px 0 6px;
   display: flex; flex-direction: column; gap: 1px; align-items: center; justify-content: center;
-  background: #1e201e; color: var(--to-top-accent);
-  border: 1px solid #3a3e36; border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(34, 36, 31, .12), 0 4px 12px rgba(34, 36, 31, .08);
+  background: #343832; color: var(--to-top-accent);
+  -webkit-backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate)); backdrop-filter: blur(var(--menu-blur)) saturate(var(--menu-saturate));
+  border: 1px solid #454a42; border-radius: 8px;
+  box-shadow: var(--shadow);
 }
-html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .22); }
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .to-top { background: color-mix(in srgb, #343832 var(--menu-alpha), transparent); }
+}
+html[data-theme="dark"] .to-top { background: #1e201e; border-color: #3a3e36; }
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  html[data-theme="dark"] .to-top { background: color-mix(in srgb, #1e201e var(--menu-alpha), transparent); }
+}
 .to-top[hidden] { display: none; }
-.to-top:focus-visible { box-shadow: inset 0 -3px 0 var(--to-top-accent); }
+.to-top:focus-visible { box-shadow: var(--shadow), inset 0 -3px 0 var(--to-top-accent); }
 .to-top svg { width: calc(20px * var(--to-top-scale)); height: calc(20px * var(--to-top-scale)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .to-top-label { font-family: var(--font-mono); font-size: calc(12px * var(--to-top-scale)); font-weight: 500; letter-spacing: .08em; line-height: 1.2; }
 .toast {
@@ -584,6 +620,8 @@ html[data-theme="dark"] .to-top { box-shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 4p
 @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {
   .site-nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .devices-menu, .color-menu { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .to-top { background: #343832; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-theme="dark"] .to-top { background: #1e201e; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
